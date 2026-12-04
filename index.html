@@ -584,6 +584,50 @@ body.dark .nc-ci-box{background:var(--surf2)}
 .ncd-it{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--info);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:var(--surf);transition:box-shadow .15s,transform .15s}
 .ncd-it:hover{box-shadow:0 6px 18px rgba(0,0,0,.08);transform:translateY(-1px)}
 .ncd-it.ok{border-left-color:var(--ok)}.ncd-it.bad{border-left-color:var(--bad)}.ncd-it.warn{border-left-color:#F59E0B}
+/* ---------- Não conformidade GRAVÍSSIMA (impacta diretamente o resultado da empresa) ---------- */
+.nc-gv-tag{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#DC2626,#7F1D1D);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:3px 8px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;animation:ncGvPulse 2s ease-in-out infinite}
+@keyframes ncGvPulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}50%{box-shadow:0 0 0 5px rgba(220,38,38,0)}}
+.nc-tbl tbody tr.nc-gv{background:#FEF2F2}
+.nc-tbl tbody tr.nc-gv:hover{background:#FEE2E2}
+.nc-tbl tbody tr.nc-gv td:first-child{box-shadow:inset 5px 0 0 #DC2626}
+.nc-tbl tbody tr.nc-gv td{border-bottom-color:#FECACA}
+body.dark .nc-tbl tbody tr.nc-gv{background:rgba(220,38,38,.12)}
+body.dark .nc-tbl tbody tr.nc-gv:hover{background:rgba(220,38,38,.18)}
+body.dark .nc-tbl tbody tr.nc-gv td{border-bottom-color:rgba(220,38,38,.3)}
+.ncd-it.nc-gv{background:#FEF2F2;border-color:#FCA5A5;border-left:6px solid #991B1B}
+body.dark .ncd-it.nc-gv{background:rgba(220,38,38,.12);border-color:rgba(220,38,38,.45)}
+.form label.nc-gv-ck{display:flex;gap:12px;align-items:flex-start;border:2px dashed #FCA5A5;border-radius:12px;padding:12px 14px;background:#FFF5F5;cursor:pointer;margin:0;font-size:13px;color:var(--tx);transition:background .15s,box-shadow .15s}
+.form label.nc-gv-ck input{width:20px;height:20px;padding:0;margin-top:2px;flex-shrink:0;accent-color:#DC2626;cursor:pointer}
+.nc-gv-ck b{color:#991B1B;font-size:14px;letter-spacing:.02em}
+.nc-gv-ck .small{color:#7F1D1D;font-weight:400;margin-top:2px;line-height:1.4}
+.form label.nc-gv-ck.on{border-style:solid;border-color:#DC2626;background:linear-gradient(120deg,#FEE2E2,#FECACA);box-shadow:0 4px 14px rgba(220,38,38,.25)}
+body.dark .form label.nc-gv-ck{background:rgba(220,38,38,.08)} body.dark .nc-gv-ck b{color:#FCA5A5} body.dark .nc-gv-ck .small{color:#FECACA}
+body.dark .form label.nc-gv-ck.on{background:rgba(220,38,38,.22)}
+.kpi.gv{border-left-color:#991B1B;background:linear-gradient(120deg,#FEF2F2,var(--surf) 70%)} .kpi.gv .v{color:#B91C1C} .kpi.gv.sel{background:#FEE2E2}
+body.dark .kpi.gv{background:rgba(220,38,38,.10)} body.dark .kpi.gv .v{color:#F87171}
+.nc-hero.g6{grid-template-columns:1.5fr repeat(6,minmax(0,1fr))}
+.nc-hero-k.gv{border-color:#FCA5A5;background:linear-gradient(135deg,#FEF2F2,var(--surf))}
+.nc-hero-k.gv b{color:#B91C1C} .nc-hero-k.gv span{color:#B91C1C}
+body.dark .nc-hero-k.gv{background:rgba(220,38,38,.10);border-color:rgba(220,38,38,.45)} body.dark .nc-hero-k.gv b,body.dark .nc-hero-k.gv span{color:#F87171}
+.nc-gv-card{border:1px solid #FCA5A5;border-top:4px solid #DC2626;background:linear-gradient(180deg,#FFF5F5 0,var(--surf) 140px);margin-bottom:14px}
+body.dark .nc-gv-card{border-color:rgba(220,38,38,.45);background:linear-gradient(180deg,rgba(220,38,38,.10) 0,var(--surf) 140px)}
+.nc-gv-card h3{color:#B91C1C} body.dark .nc-gv-card h3{color:#F87171}
+.nc-gv-g{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:stretch}
+.nc-gv-side{display:flex;flex-direction:column;gap:8px}
+.nc-gv-big{border-radius:14px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,#DC2626 0%,#7F1D1D 100%);box-shadow:0 8px 22px rgba(185,28,28,.3);cursor:pointer}
+.nc-gv-big:hover{filter:brightness(1.06)}
+.nc-gv-big span{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FECACA}
+.nc-gv-big b{display:block;font-size:44px;line-height:1.05;font-weight:900}
+.nc-gv-big small{font-size:12px;color:#FEE2E2}
+.nc-gv-mini{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surf)}
+.nc-gv-mini.click{cursor:pointer}.nc-gv-mini.click:hover{border-color:#DC2626}
+.nc-gv-mini span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.nc-gv-mini b{font-size:19px;font-weight:800;color:var(--tx)}
+.nc-gv-mini small{font-size:11.5px;color:var(--mut)}
+.nc-gv-up{color:#B91C1C!important}.nc-gv-down{color:var(--ok)!important}.nc-gv-eq{color:var(--mut)!important}
+@media(max-width:900px){.nc-gv-g{grid-template-columns:1fr}}
+@media(max-width:1100px){.nc-hero.g6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.nc-hero.g6{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ncd-id{font-weight:800;color:var(--or2);font-size:15px;cursor:pointer;text-align:center}
 .ncd-id small{display:block;font-size:11px;font-weight:600;color:var(--mut)}
 .ncd-b{min-width:0;cursor:pointer}
@@ -1209,7 +1253,7 @@ const st = { page:'painel', emp:'', charts:[], call:null, hlLig:null, avisoAniv:
   pl:{ vend:'', data:hoje(), hora:'', motivo:'Retorno', desc:'', q:'', cls:'', cart:'', ped:'', entDe:'', entAte:'', sel:new Set() },
   aniv:{ tab:'hoje', emp:'', cls:'', dia:'', mes:mesAtual().slice(5), ano:new Date().getFullYear() },
   pcal:{ mes:mesAtual(), pessoa:'', modo:'ambos' },
-  nc:{ de:'', ate:'', colab:'', tipo:'', sg:'', status:'', urg:'', q:'' },
+  nc:{ de:'', ate:'', colab:'', tipo:'', sg:'', status:'', urg:'', grav:'', q:'' },
   ncd:{ ano:new Date().getFullYear(), mes:'', colab:'', par:'sg' }, nct:{ sg:'', q:'' }, ncVisto:new Set()
 };
 const isAdmin = () => db.me && db.me.perfil === 'admin';
@@ -4935,6 +4979,8 @@ async function carregarNC(){
   catch(e){ db.ncTipos = []; db.ncs = []; db.ncOk = false; }
   try{ db.ncSgs = await sbAll('nc_subgrupos','select=*&order=nome'); db.ncSgOk = true; }catch(e){ db.ncSgs = []; db.ncSgOk = false; }
   db.ncCiOk = db.ncOk && db.ncSgOk;
+  /* Gravíssima: coluna nao_conformidades.gravissima (23_nc_gravissima.sql) */
+  if(db.ncOk){ try{ await sbFetch('/rest/v1/nao_conformidades?select=gravissima&limit=1'); db.ncGrOk = true; }catch(e){ db.ncGrOk = false; } } else db.ncGrOk = false;
   await ncSyncPend();
   try{ const c = await sbAll('app_config','select=*&chave=eq.podio'); if(c[0] && c[0].valor) db.podioCfg = c[0].valor; db.cfgOk = true; }
   catch(e){ db.cfgOk = false; try{ const l = JSON.parse(localStorage.getItem('cap_podio_cfg')); if(l) db.podioCfg = l; }catch(_){} }
@@ -4943,11 +4989,19 @@ async function carregarNC(){
 async function ncSyncPend(){
   if(!db.ncOk || !db.me) return;
   try{ const r = (await sbFetch('/rest/v1/rpc/nc_minhas_pendentes', { method:'POST', body:{} })) || [];
-    r.forEach(n => { const k = db.ncs.findIndex(y => y.id === n.id); if(k >= 0) db.ncs[k] = n; else db.ncs.push(n); }); }
+    r.forEach(n => { const k = db.ncs.findIndex(y => y.id === n.id); if(k >= 0) db.ncs[k] = { ...db.ncs[k], ...n }; else db.ncs.push(n); }); }
   catch(e){}
 }
 const ncSemBanco = () => '<div class="card empty">O Controle de Qualidade ainda não foi ativado no banco. Execute o <b>18_nao_conformidades.sql</b> no Supabase e clique em ↻ Atualizar.</div>';
 const ncAvisoSg = () => db.ncSgOk ? '' : '<div class="box-info" style="margin-bottom:12px">Para usar <b>subgrupos</b>, a <b>ciência do colaborador</b> e os <b>critérios do pódio</b>, execute o <b>19_nc_subgrupos_ciencia.sql</b> no Supabase e clique em ↻ Atualizar.</div>';
+const ncAvisoGv = () => db.ncGrOk ? '' : '<div class="box-info" style="margin-bottom:12px">🚨 Para marcar não conformidades como <b>GRAVÍSSIMAS</b> (destaque em vermelho e gráfico próprio no dashboard), execute o <b>23_nc_gravissima.sql</b> no Supabase e clique em ↻ Atualizar.</div>';
+/* Gravíssima = impacta diretamente o resultado da empresa */
+const ncGrav = n => !!(db.ncGrOk && n && n.gravissima);
+const ncGvTag = () => '<span class="nc-gv-tag" title="Não conformidade gravíssima: impacta diretamente o resultado da empresa">🚨 Gravíssima</span>';
+function ncGvTog(el){
+  const b = $('ncGvBox'); if(b) b.classList.toggle('on', el.checked);
+  const i = $('ncImpN'); if(el.checked && i && !i.value) i.value = 'Crítico';
+}
 const ncTipoNome = id => ((db.ncTipos||[]).find(t => t.id === id) || {}).nome || 'Sem tipo';
 const ncSg = id => (db.ncSgs||[]).find(s => s.id === id) || null;
 const ncSgIdDe = n => ((db.ncTipos||[]).find(t => t.id === n.tipo_id) || {}).subgrupo_id || 0;
@@ -4978,6 +5032,7 @@ function ncFiltradas(){
   const f = st.nc, q = (f.q||'').trim().toLowerCase();
   return (db.ncs||[]).filter(n => (!f.de || n.data >= f.de) && (!f.ate || n.data <= f.ate) && (!f.colab || n.colaborador_id === f.colab)
     && (!f.tipo || String(n.tipo_id) === f.tipo) && (!f.sg || String(ncSgIdDe(n)) === f.sg) && (!f.status || ncStatus(n) === f.status) && (!f.urg || n.urgencia === f.urg)
+    && (!f.grav || (f.grav === '1') === ncGrav(n))
     && (!q || [n.descricao, n.impacto, ncTipoNome(n.tipo_id), ncSgNome(ncSgIdDe(n)), pessoaNome(n.colaborador_id)].join(' ').toLowerCase().includes(q)))
     .sort((a,b) => b.data.localeCompare(a.data) || b.id - a.id);
 }
@@ -4989,8 +5044,8 @@ const NC_COLS = [
   { k:'id',     t:'ID',                      w:'58px',  td: x => `<b>#${x.id}</b>`, pdf: x => '#' + x.id, pw:11 },
   { k:'data',   t:'Data abertura',           w:'104px', td: x => fmtD(x.data), pdf: x => fmtD(x.data), pw:18 },
   { k:'colab',  t:'Colaborador',             w:'150px', td: x => `<b>${esc(pessoaNome(x.colaborador_id))}</b>`, pdf: x => pessoaNome(x.colaborador_id), pw:28 },
-  { k:'nc',     t:'Não conformidade',        w:'',      fixo:true, td: x => `<div class="nc-cel-tags">${db.ncSgOk ? ncSgTag(ncSgIdDe(x)) : ''}<span class="tag or">${esc(ncTipoNome(x.tipo_id))}</span></div><div class="nc-clamp" onclick="this.classList.toggle('open')" title="Clique para ver o texto completo">${esc(x.descricao||'')}</div>`,
-    pdf: x => (db.ncSgOk ? '[' + ncSgNome(ncSgIdDe(x)) + '] ' : '') + ncTipoNome(x.tipo_id) + ' - ' + (x.descricao||''), pw:70 },
+  { k:'nc',     t:'Não conformidade',        w:'',      fixo:true, td: x => `<div class="nc-cel-tags">${ncGrav(x) ? ncGvTag() : ''}${db.ncSgOk ? ncSgTag(ncSgIdDe(x)) : ''}<span class="tag or">${esc(ncTipoNome(x.tipo_id))}</span></div><div class="nc-clamp" onclick="this.classList.toggle('open')" title="Clique para ver o texto completo">${esc(x.descricao||'')}</div>`,
+    pdf: x => (ncGrav(x) ? '[GRAVISSIMA] ' : '') + (db.ncSgOk ? '[' + ncSgNome(ncSgIdDe(x)) + '] ' : '') + ncTipoNome(x.tipo_id) + ' - ' + (x.descricao||''), pw:70 },
   { k:'imp',    t:'Impacto para a empresa',  w:'26%',      fixo:true, td: x => `${ncTag(x.impacto_nivel, NC_IMP_CLS)}${x.impacto ? `<div class="nc-clamp muted" onclick="this.classList.toggle('open')" title="Clique para ver o texto completo">${esc(x.impacto)}</div>` : ''}`,
     pdf: x => [x.impacto_nivel, x.impacto].filter(Boolean).join(' - '), pw:55 },
   { k:'urg',    t:'Urgência',                w:'100px', td: x => ncTag(x.urgencia, NC_URG_CLS), pdf: x => x.urgencia || '', pw:16 },
@@ -5019,7 +5074,7 @@ function ncTabela(l){
   const cols = ncColsVis();
   return `<div class="tbl-wrap nc-tbl"><table><colgroup>${cols.map(c => `<col${c.w ? ` style="width:${c.w}"` : ''}>`).join('')}<col style="width:118px"></colgroup>
   <thead><tr>${cols.map(c => `<th class="${c.num ? 'num' : ''}">${c.t}</th>`).join('')}<th></th></tr></thead><tbody>
-  ${l.map(x => `<tr>${cols.map(c => `<td class="${c.num ? 'num' : ''}">${c.td(x)}</td>`).join('')}
+  ${l.map(x => `<tr${ncGrav(x) ? ' class="nc-gv"' : ''}>${cols.map(c =>`<td class="${c.num ? 'num' : ''}">${c.td(x)}</td>`).join('')}
     <td class="act"><button class="btn sec sm" title="${ncPodeEditar(x)?'Editar':'Ver'}" onclick="ncAbrir(${x.id})">${ncPodeEditar(x)?'✎':'👁'}</button>${!x.plano_id && ncPodeEditar(x) ? ` <button class="btn sec sm" title="Abrir plano de ação" onclick="ncNovoPlano(${x.id})">🎯</button>` : ''}${ncPodeEditar(x) ? ` <button class="btn danger sm" title="Excluir" onclick="ncExcluir(${x.id})">🗑</button>` : ''}</td></tr>`).join('')
     || `<tr><td colspan="${cols.length + 1}" class="empty">Nenhuma não conformidade lançada neste filtro.</td></tr>`}
   </tbody></table></div>`;
@@ -5028,9 +5083,11 @@ function pgNC(){
   if(!db.ncOk){ $('content').innerHTML = ncSemBanco(); return; }
   const f = st.nc, l = ncFiltradas(), n = s => l.filter(x => ncStatus(x) === s).length;
   const conc = l.filter(x => ncFim(x)), ltm = conc.length ? conc.reduce((a,x) => a + ncLead(x), 0) / conc.length : 0;
-  $('content').innerHTML = ncAvisoSg() + `
+  const gv = l.filter(ncGrav), gvAb = gv.filter(x => !ncFim(x)).length;
+  $('content').innerHTML = ncAvisoSg() + ncAvisoGv() + `
   <div class="kpis">
     <div class="kpi dk"><div class="l">Não conformidades</div><div class="v">${fmtN(l.length)}</div><div class="s">no filtro atual</div></div>
+    ${db.ncGrOk ? `<div class="kpi gv click ${f.grav==='1'?'sel':''}" onclick="st.nc.grav=st.nc.grav==='1'?'':'1';pgNC()" title="Clique para ver só as gravíssimas"><div class="l">🚨 Gravíssimas</div><div class="v">${fmtN(gv.length)}</div><div class="s">${gvAb} em aberto · ${pct(gv.length, l.length)}% do total</div></div>` : ''}
     <div class="kpi warn click ${f.status==='Aberta'?'sel':''}" onclick="st.nc.status=st.nc.status==='Aberta'?'':'Aberta';pgNC()"><div class="l">Abertas (sem plano)</div><div class="v">${n('Aberta')}</div></div>
     <div class="kpi info click ${f.status==='Em tratamento'?'sel':''}" onclick="st.nc.status=st.nc.status==='Em tratamento'?'':'Em tratamento';pgNC()"><div class="l">Em tratamento</div><div class="v">${n('Em tratamento')}</div></div>
     <div class="kpi bad click ${f.status==='Atrasada'?'sel':''}" onclick="st.nc.status=st.nc.status==='Atrasada'?'':'Atrasada';pgNC()"><div class="l">Atrasadas</div><div class="v">${n('Atrasada')}</div></div>
@@ -5044,6 +5101,7 @@ function pgNC(){
     <div class="f"><label>Não conformidade</label><select onchange="st.nc.tipo=this.value;pgNC()"><option value="">Todas</option>${(db.ncTipos||[]).map(t => `<option value="${t.id}" ${String(t.id)===f.tipo?'selected':''}>${esc(t.nome)}</option>`).join('')}</select></div>
     <div class="f"><label>Status</label><select onchange="st.nc.status=this.value;pgNC()"><option value="">Todos</option>${Object.keys(NC_ST_CLS).map(s => `<option ${f.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
     <div class="f"><label>Urgência</label><select onchange="st.nc.urg=this.value;pgNC()"><option value="">Todas</option>${NC_URG.map(s => `<option ${f.urg===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    ${db.ncGrOk ? `<div class="f"><label>Gravidade</label><select onchange="st.nc.grav=this.value;pgNC()"><option value="">Todas</option><option value="1" ${f.grav==='1'?'selected':''}>🚨 Só gravíssimas</option><option value="0" ${f.grav==='0'?'selected':''}>Demais</option></select></div>` : ''}
     <div class="f grow"><label>Buscar</label><input id="ncQ" value="${esc(f.q)}" placeholder="Descrição, impacto, colaborador…" oninput="st.nc.q=this.value;clearTimeout(window._ncq);window._ncq=setTimeout(()=>{pgNC();const i=$('ncQ');i.focus();i.setSelectionRange(i.value.length,i.value.length)},300)"></div>
   </div>
   <div class="nc-barra"><span class="small muted">${fmtN(l.length)} lançamento(s) · clique no texto para ver completo</span>
@@ -5059,7 +5117,7 @@ function ncAbrir(id, vol){
       <b>${x.ciente_em ? (x.ciente_contesta ? '⚠ Contestada por ' : '✔ Ciência de ') + esc(pessoaNome(x.colaborador_id)) + ' em ' + fmtDH(x.ciente_em) : '⏳ Aguardando a ciência de ' + esc(pessoaNome(x.colaborador_id))}</b>
       ${x.ciente_obs ? `<div class="small" style="margin-top:4px;white-space:pre-wrap">“${esc(x.ciente_obs)}”</div>` : ''}
       ${!x.ciente_em && x.colaborador_id === me ? `<div style="margin-top:8px"><button class="btn ok sm" onclick="ncAbrirCiencia(null, ${x.id})">✔ Dar ciência agora</button></div>` : ''}</div>` : '';
-  abrirModal(x ? `Não conformidade #${x.id}` : 'Lançar não conformidade · Vendas', `<div class="form">
+  abrirModal(x ? `Não conformidade #${x.id}${ncGrav(x) ? ' · 🚨 GRAVÍSSIMA' : ''}` : 'Lançar não conformidade · Vendas', `<div class="form">
     ${ciBox}
     <div><label>Data *</label><input type="date" id="ncData" value="${x ? x.data : hoje()}" ${dis} onchange="ncLeadLive()"></div>
     <div><label>Colaborador * <span style="font-weight:400">— quem foi evidenciado</span></label><select id="ncColab" ${dis}><option value="">Selecione…</option>${ncPessoasOpts(x ? x.colaborador_id : '')}</select></div>
@@ -5069,6 +5127,8 @@ function ncAbrir(id, vol){
     ${db.ncSgOk ? `<div class="full"><label>Subgrupo <span style="font-weight:400" id="ncSgObs">${x && sgAt ? '— definido no cadastro desta não conformidade' : '— agrupa as não conformidades no Pareto'}</span></label>
       <div style="display:flex;gap:8px"><select id="ncSg" style="flex:1" ${dis || (x && sgAt ? 'disabled' : '')}>${ncSgOpts(sgAt)}</select>${ed ? `<button class="btn sec" type="button" title="Cadastrar subgrupo" onclick="ncSgPainel('ncSg')">＋ Subgrupo</button>` : ''}</div></div>` : ''}
     <div class="full"><label>Descrição da não conformidade *</label><textarea id="ncDesc" ${dis} placeholder="O que aconteceu, onde e como foi identificado">${x ? esc(x.descricao) : ''}</textarea></div>
+    ${db.ncGrOk ? `<div class="full"><label class="nc-gv-ck ${ncGrav(x) ? 'on' : ''}" id="ncGvBox"><input type="checkbox" id="ncGv" ${ncGrav(x) ? 'checked' : ''} ${dis} onchange="ncGvTog(this)">
+      <div><b>🚨 Não conformidade GRAVÍSSIMA</b><div class="small">Marque quando a falha impacta diretamente o resultado da empresa: prejuízo financeiro, perda de cliente, retrabalho grande ou risco à imagem. Ela fica destacada em vermelho na lista e entra no gráfico de gravíssimas do dashboard.</div></div></label></div>` : ''}
     <div><label>Nível de impacto para a empresa</label><select id="ncImpN" ${dis}><option value="">Selecione…</option>${NC_IMP.map(v => `<option ${x && x.impacto_nivel===v?'selected':''}>${v}</option>`).join('')}</select></div>
     <div><label>Urgência do tratamento *</label><select id="ncUrg" ${dis}>${NC_URG.map(v => `<option ${(x ? x.urgencia : 'Média')===v?'selected':''}>${v}</option>`).join('')}</select></div>
     <div class="full"><label>Impacto que essa não conformidade tem para a empresa</label><textarea id="ncImp" ${dis} placeholder="Ex.: retrabalho na produção, devolução, custo de frete, insatisfação do cliente">${x ? esc(x.impacto||'') : ''}</textarea></div>
@@ -5109,6 +5169,7 @@ async function ncSalvar(id, abrirPlano){
   const nomeT = $('ncTipo').value.trim().replace(/\s+/g, ' '), sgId = $('ncSg') ? Number($('ncSg').value) || null : null;
   const o = { data:$('ncData').value, colaborador_id:$('ncColab').value || null, descricao:$('ncDesc').value.trim(), impacto_nivel:$('ncImpN').value || null,
     impacto:$('ncImp').value.trim() || null, urgencia:$('ncUrg').value, previsao:$('ncPrev').value || null, plano_id:Number($('ncPlano').value) || null };
+  if(db.ncGrOk && $('ncGv')) o.gravissima = $('ncGv').checked;
   if(!o.data) return toast('Informe a data.', 'err');
   if(!o.colaborador_id) return toast('Selecione o colaborador.', 'err');
   if(!nomeT) return toast('Informe a não conformidade (escolha ou digite).', 'err');
@@ -5126,7 +5187,7 @@ async function ncSalvar(id, abrirPlano){
     else { r = await api.ins('nao_conformidades', o); db.ncs.push(r); }
     const vol = st.ncVol; fecharModal(true); ncRefresh();
     const avisa = db.ncCiOk && o.exige_ciencia && o.colaborador_id !== db.me.id ? ` ${pessoaNome(o.colaborador_id)} vai receber a tela para dar ciência.` : '';
-    if(abrirPlano) ncNovoPlano(r.id); else { toast('Não conformidade salva.' + avisa, 'ok'); if(vol){ st.ncVol = vol; ncVoltarDrill(); } }
+    if(abrirPlano) ncNovoPlano(r.id); else { toast((o.gravissima ? '🚨 Não conformidade GRAVÍSSIMA salva.' : 'Não conformidade salva.') + avisa, 'ok'); if(vol){ st.ncVol = vol; ncVoltarDrill(); } }
   }catch(e){ toast(e.message, 'err'); if(b) b.disabled = false; }
 }
 function ncNovoPlano(id){
@@ -5269,7 +5330,7 @@ function ncAbrirCiencia(depois, idEsc){
   abrirModal(`⚠️ Não conformidade registrada para você${l.length > 1 ? ` · ${pos} de ${l.length}` : ''}`, `
     <div class="nc-ci">
       <div class="nc-ci-top"><div class="nc-ci-ic">!</div><div><div class="nc-ci-tt">${esc(ncTipoNome(x.tipo_id))}</div>
-        <div class="nc-ci-sb">${sg ? ncSgTag(sg) + ' ' : ''}#${x.id} · ${fmtD(x.data)} · registrada por <b>${esc(pessoaNome(x.criado_por))}</b></div></div></div>
+        <div class="nc-ci-sb">${ncGrav(x) ? ncGvTag() + ' ' : ''}${sg ? ncSgTag(sg) + ' ' : ''}#${x.id} · ${fmtD(x.data)} · registrada por <b>${esc(pessoaNome(x.criado_por))}</b></div></div></div>
       <div class="nc-ci-grid"><div><span>Urgência</span>${ncTag(x.urgencia, NC_URG_CLS)}</div><div><span>Impacto</span>${ncTag(x.impacto_nivel, NC_IMP_CLS)}</div><div><span>Previsão de término</span><b>${x.previsao ? fmtD(x.previsao) : '—'}</b></div></div>
       <div class="nc-ci-sec"><span>O que aconteceu</span><div>${esc(x.descricao || '')}</div></div>
       ${x.impacto ? `<div class="nc-ci-sec"><span>Impacto para a empresa</span><div>${esc(x.impacto)}</div></div>` : ''}
@@ -5309,9 +5370,9 @@ function pdfNC(){
   const n = s => l.filter(x => ncStatus(x) === s).length, conc = l.filter(x => ncFim(x)), ltm = conc.length ? conc.reduce((a,x) => a + ncLead(x), 0) / conc.length : 0, ci = ncCiResumo(l);
   const filtros = [f.de || f.ate ? 'Período: ' + (f.de ? fmtD(f.de) : 'início') + ' a ' + (f.ate ? fmtD(f.ate) : 'hoje') : 'Todo o período',
     f.colab ? 'Colaborador: ' + pessoaNome(f.colab) : '', f.sg ? 'Subgrupo: ' + ncSgNome(Number(f.sg)) : '', f.tipo ? 'NC: ' + ncTipoNome(Number(f.tipo)) : '',
-    f.status ? 'Status: ' + f.status : '', f.urg ? 'Urgência: ' + f.urg : '', f.q ? 'Busca: ' + f.q : ''].filter(Boolean).join('  -  ');
+    f.status ? 'Status: ' + f.status : '', f.urg ? 'Urgência: ' + f.urg : '', f.grav ? 'Gravidade: ' + (f.grav === '1' ? 'só gravíssimas' : 'demais') : '', f.q ?'Busca: ' + f.q : ''].filter(Boolean).join('  -  ');
   gerarPDF({ titulo:'Não Conformidades', subtitulo:filtros, arquivo:`nao_conformidades_${hoje()}.pdf`, paisagem:true, fonte:7.5,
-    kpis:[ ['Não conformidades', fmtN(l.length), 'no filtro atual'], ['Abertas (sem plano)', fmtN(n('Aberta'))], ['Em tratamento', fmtN(n('Em tratamento'))],
+    kpis:[ ['Não conformidades', fmtN(l.length), 'no filtro atual'], ...(db.ncGrOk ? [['Gravíssimas', fmtN(l.filter(ncGrav).length), pct(l.filter(ncGrav).length, l.length) + '% do total']] : []), ['Abertas (sem plano)', fmtN(n('Aberta'))], ['Em tratamento', fmtN(n('Em tratamento'))],
       ['Atrasadas', fmtN(n('Atrasada'))], ['Concluídas', fmtN(n('Concluída')), 'Lead time médio ' + fmtDec(ltm) + ' dia(s)'],
       ...(db.ncCiOk ? [['Ciência', fmtN(ci.ok), ci.pend + ' aguardando · ' + ci.cont + ' contestada(s)']] : []) ],
     resumo: `${l.length} lançamento(s) · colunas: ${cols.map(c => c.t).join(', ')}`,
@@ -5324,7 +5385,7 @@ function pdfNCDash(){
   const par = st.ncdPar || [], modo = st.ncdParModo === 'sg' ? 'Subgrupo' : 'Tipo', crit = st.ncdCrit || [], cbs = st.ncdCbs || [];
   gerarPDF({ titulo:'Dashboard da Qualidade', arquivo:`dashboard_qualidade_${f.ano}${f.mes ? '_' + f.mes : ''}.pdf`, paisagem:true,
     subtitulo:'Período: ' + perTxt + (f.colab ? '  -  Colaborador: ' + pessoaNome(f.colab) : '') + '  -  Lead time = da data da NC até a conclusão do plano de ação',
-    kpis:[ ['Não conformidades', fmtN(l.length), pct(comPlano, l.length) + '% com plano de ação'], ['Abertas', fmtN(cnt('Aberta')), 'sem plano'], ['Em tratamento', fmtN(cnt('Em tratamento'))],
+    kpis:[ ['Não conformidades', fmtN(l.length), pct(comPlano, l.length) + '% com plano de ação'], ...(db.ncGrOk ? [['Gravíssimas', fmtN(l.filter(ncGrav).length), pct(l.filter(ncGrav).length, l.length) + '% do total · ' + l.filter(x => ncGrav(x) && !ncFim(x)).length + ' em aberto']] : []), ['Abertas', fmtN(cnt('Aberta')), 'sem plano'], ['Em tratamento', fmtN(cnt('Em tratamento'))],
       ['Atrasadas', fmtN(cnt('Atrasada')), 'passou da previsão'], ['Concluídas', fmtN(cnt('Concluída')), pct(cnt('Concluída'), l.length) + '% resolvidas · lead time ' + (conc.length ? fmtDec(ltm) + ' d' : '-')], ...(db.ncCiOk ? [['Aguardando ciência', fmtN(ci.pend), ci.cont + ' contestada(s)']] : []) ],
     resumo:'Pareto por ' + modo.toLowerCase() + ' - ' + perTxt,
     colunas:['#', modo, 'Ocorrências', '% do total', '% acumulado', 'Classe'],
@@ -5334,10 +5395,11 @@ function pdfNCDash(){
       { titulo:'Por colaborador - ' + perTxt, colunas:['Colaborador','Total','Abertas','Em tratamento','Atrasadas','Concluídas'],
         linhas: cbs.map(c => [pessoaNome(c.id), c.t, c['Aberta'], c['Em tratamento'], c['Atrasada'], c['Concluída']]),
         estilos:{ 1:{halign:'right'}, 2:{halign:'right'}, 3:{halign:'right'}, 4:{halign:'right'}, 5:{halign:'right'} } },
-      { titulo:'Prioridades em aberto (urgentes, altas ou atrasadas)', cor:[185,28,28], fonte:7.5, colunas:['ID','Data','Colaborador','Não conformidade','Descrição','Urgência','Status','Previsão','Lead time'],
-        linhas: crit.map(x => ['#' + x.id, fmtD(x.data), pessoaNome(x.colaborador_id), (db.ncSgOk && ncSgIdDe(x) ? ncSgNome(ncSgIdDe(x)) + ' / ' : '') + ncTipoNome(x.tipo_id), pdfCorta(pdfTxt(x.descricao||''), 160), x.urgencia||'', ncStatus(x), x.previsao ? fmtD(x.previsao) : '-', ncLead(x) + ' d']),
+      { titulo:'Prioridades em aberto (gravíssimas, urgentes, altas ou atrasadas)', cor:[185,28,28], fonte:7.5, colunas:['ID','Data','Colaborador','Não conformidade','Descrição','Urgência','Status','Previsão','Lead time'],
+        linhas: crit.map(x => ['#' + x.id, fmtD(x.data), pessoaNome(x.colaborador_id), (ncGrav(x) ? '[GRAVISSIMA] ' : '') + (db.ncSgOk && ncSgIdDe(x) ? ncSgNome(ncSgIdDe(x)) + ' / ' : '') + ncTipoNome(x.tipo_id), pdfCorta(pdfTxt(x.descricao||''), 160), x.urgencia||'', ncStatus(x), x.previsao ? fmtD(x.previsao) : '-', ncLead(x) + ' d']),
         estilos:{ 0:{cellWidth:12}, 1:{cellWidth:18}, 2:{cellWidth:32}, 3:{cellWidth:48}, 5:{cellWidth:17}, 6:{cellWidth:22}, 7:{cellWidth:18}, 8:{cellWidth:16, halign:'right'} } } ],
-    graficos:[ { titulo:'Pareto por ' + modo.toLowerCase() + ' - ' + perTxt, canvas:'chNC2', largo:true }, { titulo:'Não conformidades por mês - ' + f.ano, canvas:'chNC1' },
+    graficos:[ ...(db.ncGrOk ? [{ titulo:'Não conformidades GRAVÍSSIMAS por mês - Janeiro a Dezembro de ' + f.ano, canvas:'chNC7', largo:true }] : []),
+      { titulo:'Pareto por ' + modo.toLowerCase() + ' - ' + perTxt, canvas:'chNC2', largo:true }, { titulo:'Não conformidades por mês - ' + f.ano, canvas:'chNC1' },
       { titulo:'Por colaborador - ' + perTxt, canvas:'chNC3' }, { titulo:'Urgência do tratamento', canvas:'chNC4' }, { titulo:'Impacto para a empresa', canvas:'chNC5' },
       { titulo:'Lead time médio mês a mês - ' + f.ano, canvas:'chNC6' } ] });
 }
@@ -5349,10 +5411,10 @@ function ncDrill(titulo, ids, sub){
   st.padVoltar = null;
   const idSet = new Set(ids), d = st.ncDrillAtual = { titulo, ids, sub: sub !== undefined ? sub : (st.ncDrillAtual && st.ncDrillAtual.titulo === titulo ? st.ncDrillAtual.sub : { q:'', st:'' }) };
   const todos = (db.ncs||[]).filter(n => idSet.has(n.id)), q = (d.sub.q||'').trim().toLowerCase();
-  const l = todos.filter(x => (!d.sub.st || (d.sub.st === 'ci' ? !!ncCiTag(x) && !x.ciente_em : ncStatus(x) === d.sub.st))
+  const l = todos.filter(x => (!d.sub.st || (d.sub.st === 'ci' ? !!ncCiTag(x) && !x.ciente_em : d.sub.st === 'gv' ? ncGrav(x) : ncStatus(x) === d.sub.st))
       && (!q || [x.id, x.descricao, x.impacto, ncTipoNome(x.tipo_id), pessoaNome(x.colaborador_id)].join(' ').toLowerCase().includes(q)))
-    .sort((a,b) => (ncStatus(b)==='Atrasada') - (ncStatus(a)==='Atrasada') || NC_URG.indexOf(b.urgencia) - NC_URG.indexOf(a.urgencia) || b.data.localeCompare(a.data));
-  const c = s => todos.filter(x => ncStatus(x) === s).length, ciP = todos.filter(x => ncCiTag(x) && !x.ciente_em).length;
+    .sort((a,b) => ncGrav(b) - ncGrav(a) || (ncStatus(b)==='Atrasada') - (ncStatus(a)==='Atrasada') || NC_URG.indexOf(b.urgencia) - NC_URG.indexOf(a.urgencia) || b.data.localeCompare(a.data));
+  const c = s => todos.filter(x => ncStatus(x) === s).length, gvN = todos.filter(ncGrav).length, ciP = todos.filter(x => ncCiTag(x) && !x.ciente_em).length;
   const conc = todos.filter(x => ncFim(x)), ltm = conc.length ? conc.reduce((a,x) => a + ncLead(x), 0) / conc.length : 0;
   /* composição: por tipo e por colaborador */
   const comp = (fn, nm) => { const m = {}; todos.forEach(x => { const k = fn(x); m[k] = (m[k]||0) + 1; }); return Object.entries(m).sort((a,b) => b[1] - a[1]).slice(0, 6).map(([k,v]) => ({ k, nm:nm(k), v })); };
@@ -5363,6 +5425,7 @@ function ncDrill(titulo, ids, sub){
   abrirModal(`<span class="ncd-h">${esc(titulo)}</span>`, `
     <div class="ncd-kpis">
       ${kp('', 'Total', todos.length, 'dk')}${kp('Aberta', 'Abertas', c('Aberta'), 'warn')}${kp('Em tratamento', 'Em tratamento', c('Em tratamento'), 'info')}${kp('Atrasada', 'Atrasadas', c('Atrasada'), 'bad')}${kp('Concluída', 'Concluídas', c('Concluída'), 'ok')}
+      ${db.ncGrOk && gvN ? kp('gv', '🚨 Gravíssimas', gvN, 'bad') : ''}
       ${db.ncCiOk ? kp('ci', 'Sem ciência', ciP, 'warn') : ''}
       <div class="ncd-k lt"><span>Lead time médio</span><b>${conc.length ? fmtDec(ltm) + ' d' : '—'}</b></div>
     </div>
@@ -5370,10 +5433,10 @@ function ncDrill(titulo, ids, sub){
     <div class="ncd-tool"><input id="ncdQ" value="${esc(d.sub.q)}" placeholder="🔎 Buscar por descrição, colaborador, nº…" oninput="st.ncDrillAtual.sub.q=this.value;clearTimeout(window._ncdq);window._ncdq=setTimeout(()=>{ncDrill(st.ncDrillAtual.titulo, st.ncDrillAtual.ids);const i=$('ncdQ');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)">
       <span class="small muted">${l.length} de ${todos.length}</span></div>
     <div class="ncd-list">${l.map(x => { const s = ncStatus(x), p = ncPlano(x);
-      return `<div class="ncd-it ${s==='Concluída'?'ok':s==='Atrasada'?'bad':s==='Aberta'?'warn':'info'}">
+      return `<div class="ncd-it ${s==='Concluída'?'ok':s==='Atrasada'?'bad':s==='Aberta'?'warn':'info'}${ncGrav(x) ? ' nc-gv' : ''}">
         <div class="ncd-id" onclick="ncAbrir(${x.id}, 1)">#${x.id}<small>${fmtD(x.data).slice(0,5)}</small></div>
         <div class="ncd-b" onclick="ncAbrir(${x.id}, 1)">
-          <div class="ncd-tt">${db.ncSgOk && ncSgIdDe(x) ? ncSgTag(ncSgIdDe(x)) + ' ' : ''}<b>${esc(ncTipoNome(x.tipo_id))}</b></div>
+          <div class="ncd-tt">${ncGrav(x) ? ncGvTag() + ' ' : ''}${db.ncSgOk && ncSgIdDe(x) ? ncSgTag(ncSgIdDe(x)) + ' ' : ''}<b>${esc(ncTipoNome(x.tipo_id))}</b></div>
           <div class="ncd-ds">${esc(pdfCorta(String(x.descricao||''), 180))}</div>
           <div class="ncd-mt">${ncTag(s, NC_ST_CLS)} ${ncTag(x.urgencia, NC_URG_CLS)} ${ncCiTag(x)}<span>👤 <b>${esc(pessoaNome(x.colaborador_id))}</b></span>${x.previsao ? `<span>Prev. <b>${fmtD(x.previsao)}</b></span>` : ''}<span>Lead <b>${ncLead(x)} d</b></span>${p ? `<span>🎯 Plano <b>#${p.id}</b> · ${paPct(p)}%</span>` : x.plano_id ? `<span>🎯 Plano #${x.plano_id}</span>` : '<span class="ncd-semp">Sem plano de ação</span>'}</div>
         </div>
@@ -5444,8 +5507,8 @@ function pgNCDash(){
   const perTxt = (f.mes ? MESES[Number(f.mes)-1] + '/' : 'Ano ') + ano;
   const cnt = s => l.filter(x => ncStatus(x) === s).length, conc = l.filter(x => ncFim(x)), comPlano = l.filter(x => x.plano_id).length;
   const ltm = conc.length ? conc.reduce((a,x) => a + ncLead(x), 0) / conc.length : 0;
-  const crit = l.filter(x => !ncFim(x) && (x.urgencia === 'Urgente' || x.urgencia === 'Alta' || ncStatus(x) === 'Atrasada'))
-    .sort((a,b) => (ncStatus(b)==='Atrasada') - (ncStatus(a)==='Atrasada') || NC_URG.indexOf(b.urgencia) - NC_URG.indexOf(a.urgencia) || ncLead(b) - ncLead(a));
+  const crit = l.filter(x => !ncFim(x) && (ncGrav(x) || x.urgencia === 'Urgente' || x.urgencia === 'Alta' || ncStatus(x) === 'Atrasada'))
+    .sort((a,b) => ncGrav(b) - ncGrav(a) || (ncStatus(b)==='Atrasada') - (ncStatus(a)==='Atrasada') || NC_URG.indexOf(b.urgencia) - NC_URG.indexOf(a.urgencia) || ncLead(b) - ncLead(a));
   const anosD = (db.ncs||[]).map(n => Number(n.data.slice(0,4)));
   const anos = []; for(let y = Math.min(anoAt - 1, ...(anosD.length ? anosD : [anoAt])); y <= anoAt + 1; y++) anos.push(y);
   /* Pareto por subgrupo (ou por tipo) */
@@ -5454,7 +5517,36 @@ function pgNCDash(){
   /* Por colaborador (status) */
   const cb = {}; l.forEach(x => { const c = cb[x.colaborador_id] = cb[x.colaborador_id] || { id:x.colaborador_id, t:0, 'Aberta':0, 'Em tratamento':0, 'Atrasada':0, 'Concluída':0 }; c.t++; c[ncStatus(x)]++; });
   const cbs = Object.values(cb).sort((a,b) => b.t - a.t); st.ncdCbs = cbs;
-  $('content').innerHTML = `
+  /* Gravíssimas: Janeiro a Dezembro do ano (como o gráfico por mês, não depende do filtro de mês) */
+  const gvOn = !!db.ncGrOk, mAt = new Date().getMonth() + 1, anoN = Number(ano);
+  const gvAno = baseC.filter(x => ncGrav(x) && x.data.slice(0,4) === ano); st.ncdGv = gvAno;
+  const gvM = MESES.map((_,i) => gvAno.filter(x => x.data.slice(5,7) === pad(i+1)).length);
+  const totM = MESES.map((_,i) => baseC.filter(x => x.data.slice(0,7) === ano + '-' + pad(i+1)).length), totAno = totM.reduce((a,v) => a + v, 0);
+  const gvAnt = MESES.map((_,i) => baseC.filter(x => ncGrav(x) && x.data.slice(0,7) === (anoN-1) + '-' + pad(i+1)).length), gvAntTot = gvAnt.reduce((a,v) => a + v, 0);
+  const nM = anoN < anoAt ? 12 : anoN === anoAt ? mAt : 0;   /* meses já decorridos no ano escolhido */
+  let gvSl = 0, gvTr = null;                                   /* tendência = regressão linear nos meses decorridos */
+  if(nM >= 2){ const ys = gvM.slice(0, nM), mx = (nM - 1) / 2, my = ys.reduce((a,v) => a + v, 0) / nM;
+    let sxy = 0, sxx = 0; ys.forEach((y, x) => { sxy += (x - mx) * (y - my); sxx += (x - mx) ** 2; }); gvSl = sxx ? sxy / sxx : 0;
+    gvTr = MESES.map((_,i) => i < nM ? Math.max(0, Math.round((my + gvSl * (i - mx)) * 10) / 10) : null); }
+  const gvMed = nM ? gvM.slice(0, nM).reduce((a,v) => a + v, 0) / nM : 0, gvLim = Math.max(.1, gvMed * .05);
+  const tend = nM < 2 ? { t:'Poucos meses', c:'eq', i:'•' } : !gvAno.length ? { t:'Sem ocorrências', c:'down', i:'✔' }
+    : gvSl > gvLim ? { t:'Aumentando', c:'up', i:'▲' } : gvSl < -gvLim ? { t:'Diminuindo', c:'down', i:'▼' } : { t:'Estável', c:'eq', i:'▶' };
+  const refM = f.mes ? Number(f.mes) : (nM || 12), gvCur = gvM[refM-1], gvPrev = refM > 1 ? gvM[refM-2] : gvAnt[11], gvDl = gvCur - gvPrev;
+  const gvAb = gvAno.filter(x => !ncFim(x)).length, gvPer = l.filter(ncGrav);
+  const gvCard = !gvOn ? '' : `<div class="card nc-gv-card">
+    <h3 style="flex-wrap:wrap;gap:8px">🚨 Não conformidades GRAVÍSSIMAS · Janeiro a Dezembro de ${ano}<span class="small muted" style="font-weight:400;margin-left:auto">impactam diretamente o resultado da empresa · clique no mês para ver os lançamentos</span></h3>
+    <div class="nc-gv-g">
+      <div class="nc-gv-side">
+        <div class="nc-gv-big" onclick="ncLista('🚨 Gravíssimas · Ano ${ano}', st.ncdGv)" title="Ver todas as gravíssimas do ano"><span>Gravíssimas em ${ano}</span><b>${fmtN(gvAno.length)}</b><small>${pct(gvAno.length, totAno)}% de todas as não conformidades do ano · ${anoN-1}: ${gvAntTot}</small></div>
+        <div class="nc-gv-mini"><span>${MESES[refM-1].slice(0,3)}/${ano} x ${refM > 1 ? MESES[refM-2].slice(0,3) + '/' + ano : 'Dez/' + (anoN-1)}</span><b>${gvCur}</b>
+          <small class="${gvDl > 0 ? 'nc-gv-up' : gvDl < 0 ? 'nc-gv-down' : 'nc-gv-eq'}"><b style="font-size:12px;color:inherit">${gvDl > 0 ? '▲ +' + gvDl : gvDl < 0 ? '▼ ' + gvDl : '= 0'}</b> vs mês anterior (${gvPrev})</small></div>
+        <div class="nc-gv-mini"><span>Tendência no ano</span><b class="nc-gv-${tend.c}">${tend.i} ${tend.t}</b>
+          <div><small>${nM >= 2 ? `${gvSl >= 0 ? '+' : ''}${fmtDec(Math.round(gvSl * 10) / 10)} por mês · média ${fmtDec(Math.round(gvMed * 10) / 10)}/mês` : 'precisa de 2 meses ou mais'}</small></div></div>
+        <div class="nc-gv-mini click" onclick="ncLista('🚨 Gravíssimas em aberto · ${ano}', st.ncdGv.filter(x => !ncFim(x)))" title="Ver as gravíssimas em aberto"><span>Em aberto</span><b class="${gvAb ? 'nc-gv-up' : 'nc-gv-down'}">${gvAb}</b> <small>${gvAb ? 'aguardando conclusão do plano' : 'todas tratadas 👏'}</small></div>
+      </div>
+      <div class="chartbox" style="height:340px"><canvas id="chNC7"></canvas></div>
+    </div></div>`;
+  $('content').innerHTML = ncAvisoGv() + `
   <div class="filters">
     <div class="f"><label>Mês</label><select onchange="st.ncd.mes=this.value;pgNCDash()"><option value="">Todos</option>${MESES.map((m,i)=>`<option value="${pad(i+1)}" ${f.mes===pad(i+1)?'selected':''}>${m}</option>`).join('')}</select></div>
     <div class="f"><label>Ano</label><select onchange="st.ncd.ano=Number(this.value);pgNCDash()">${anos.map(y=>`<option ${Number(ano)===y?'selected':''}>${y}</option>`).join('')}</select></div>
@@ -5464,14 +5556,16 @@ function pgNCDash(){
     <button class="btn sec" onclick="pdfNCDash()">📄 Relatório PDF</button>
     <button class="btn" onclick="ncAbrir()">+ Lançar não conformidade</button>
   </div>
-  <div class="nc-hero">
+  <div class="nc-hero${gvOn ? ' g6' : ''}">
     <div class="nc-hero-main"><span>Não conformidades · ${esc(perTxt)}</span><b>${fmtN(l.length)}</b><small>${pct(comPlano, l.length)}% com plano de ação vinculado</small></div>
+    ${gvOn ? `<div class="nc-hero-k gv click" onclick="ncLista('🚨 Gravíssimas · ${esc(perTxt)}', st.ncdL.filter(ncGrav))"><span>🚨 Gravíssimas</span><b>${gvPer.length}</b><small>${pct(gvPer.length, l.length)}% do período</small></div>` : ''}
     <div class="nc-hero-k click" onclick="ncLista('Abertas (sem plano de ação)', st.ncdL.filter(x => ncStatus(x)==='Aberta'))"><span>Abertas</span><b style="color:var(--warn)">${cnt('Aberta')}</b><small>sem plano</small></div>
     <div class="nc-hero-k click" onclick="ncLista('Em tratamento', st.ncdL.filter(x => ncStatus(x)==='Em tratamento'))"><span>Em tratamento</span><b style="color:var(--info)">${cnt('Em tratamento')}</b><small>com plano em andamento</small></div>
     <div class="nc-hero-k click" onclick="ncLista('Atrasadas', st.ncdL.filter(x => ncStatus(x)==='Atrasada'))"><span>Atrasadas</span><b style="color:var(--bad)">${cnt('Atrasada')}</b><small>passou da previsão</small></div>
     <div class="nc-hero-k click" onclick="ncLista('Concluídas', st.ncdL.filter(x => ncStatus(x)==='Concluída'))"><span>Concluídas</span><b style="color:var(--ok)">${cnt('Concluída')}</b><small>${pct(cnt('Concluída'), l.length)}% resolvidas</small></div>
     <div class="nc-hero-k"><span>Lead time médio</span><b>${conc.length ? fmtDec(ltm) : '—'}<em> d</em></b><small>${conc.length} concluída(s)</small></div>
   </div>
+  ${gvCard}
   <div class="card nc-par">
     <h3 style="flex-wrap:wrap;gap:8px">📊 Pareto por ${modo === 'sg' ? 'subgrupo' : 'tipo'} de não conformidade · ${esc(perTxt)}
       <span style="margin-left:auto;display:flex;gap:8px;align-items:center">${db.ncSgOk ? `<span class="seg"><button class="${modo==='sg'?'on':''}" onclick="st.ncd.par='sg';pgNCDash()">Subgrupo</button><button class="${modo==='tipo'?'on':''}" onclick="st.ncd.par='tipo';pgNCDash()">Tipo</button></span>` : ''}${db.ncSgOk ? `<button class="btn sec sm" onclick="ncSgPainel()">🗂 Subgrupos</button>` : ''}</span></h3>
@@ -5493,8 +5587,8 @@ function pgNCDash(){
   </div>
   <div class="card" style="margin-top:14px"><h3>🚨 Prioridades em aberto<span style="margin-left:auto"><button class="btn sec sm" onclick="ncLista('Prioridades em aberto', ${'st.ncdCrit'})">Ver todas (${crit.length})</button></span></h3>
       <div class="rk">${crit.slice(0,7).map(x => `<div class="rk-it" onclick="ncAbrir(${x.id})">
-        <div class="rk-n ${ncStatus(x)==='Atrasada'||x.urgencia==='Urgente'?'top':''}">#${x.id}</div>
-        <div class="rk-b"><div class="rk-t"><b>${esc(ncTipoNome(x.tipo_id))}</b> · ${esc(x.descricao)}</div><div class="rk-s">${esc(pessoaNome(x.colaborador_id))} · ${ncTag(ncStatus(x), NC_ST_CLS)} ${ncTag(x.urgencia, NC_URG_CLS)}${x.previsao?' · prev. '+fmtD(x.previsao):''}</div></div>
+        <div class="rk-n ${ncGrav(x)||ncStatus(x)==='Atrasada'||x.urgencia==='Urgente'?'top':''}">#${x.id}</div>
+        <div class="rk-b"><div class="rk-t">${ncGrav(x) ? ncGvTag() + ' ' : ''}<b>${esc(ncTipoNome(x.tipo_id))}</b> · ${esc(x.descricao)}</div><div class="rk-s">${esc(pessoaNome(x.colaborador_id))} · ${ncTag(ncStatus(x), NC_ST_CLS)} ${ncTag(x.urgencia, NC_URG_CLS)}${x.previsao?' · prev. '+fmtD(x.previsao):''}</div></div>
         <div class="rk-d"><b>${ncLead(x)}</b><span>dias</span></div></div>`).join('') || '<div class="empty">Nenhuma não conformidade urgente ou atrasada. 👏</div>'}</div></div>`;
   st.ncdCrit = crit;
   if(typeof Chart === 'undefined') return;
@@ -5514,6 +5608,29 @@ function pgNCDash(){
     options:{ maintainAspectRatio:false, layout:{ padding:{ top:22 } }, plugins:{ rotulos:{ on:false }, rotDash:{ on:true }, legend:leg, tooltip:tip },
       scales:{ x:{ grid:{ display:false }, ticks:{ font:{ weight:'600' } } }, y:{ beginAtZero:true, grace:'12%', border:{ display:false }, grid:{ color:grade }, ticks:{ precision:0 } } },
       onHover:hov, onClick:(e, el) => { if(el.length){ const m = pad(el[0].index+1); st.ncd.mes = st.ncd.mes === m ? '' : m; pgNCDash(); } } }, plugins:[rotDash] }));
+  /* 7. Gravíssimas por mês (Jan–Dez) + linha de tendência + ano anterior */
+  if(gvOn && $('chNC7')){
+    const gGrad = paGrad('#F87171', '#991B1B'), mSel = f.mes ? Number(f.mes) - 1 : -1;
+    const ds = [{ type:'bar', label:'Gravíssimas ' + ano, data:gvM, order:2, borderRadius:7, borderSkipped:false, maxBarThickness:46, categoryPercentage:.72, barPercentage:.92,
+      backgroundColor: c => mSel >= 0 && c.dataIndex !== mSel ? 'rgba(220,38,38,.25)' : gGrad(c), hoverBackgroundColor:'#7F1D1D' }];
+    if(gvTr) ds.push({ type:'line', label:'Tendência', data:gvTr, order:1, borderColor:'#111827', backgroundColor:'#111827', borderDash:[7,5], borderWidth:2, pointRadius:0, pointHoverRadius:0, tension:0, spanGaps:false });
+    if(gvAntTot) ds.push({ type:'line', label:'Ano ' + (anoN-1), data:gvAnt, order:0, borderColor: esc_ ? 'rgba(255,255,255,.45)' : 'rgba(75,85,99,.55)', backgroundColor: esc_ ? 'rgba(255,255,255,.45)' : 'rgba(75,85,99,.55)', borderWidth:2, pointRadius:3, pointHoverRadius:5, tension:.3 });
+    if(gvTr && esc_){ ds[1].borderColor = ds[1].backgroundColor = '#FCA5A5'; }
+    const rotGv = { id:'rotGv', afterDatasetsDraw(ch){ const c = ch.ctx; c.save(); c.textAlign = 'center'; c.textBaseline = 'bottom';
+      ch.getDatasetMeta(0).data.forEach((el, j) => { const v = gvM[j]; if(!v) return;
+        c.font = "900 13px 'Segoe UI',system-ui,Arial,sans-serif"; c.fillStyle = esc_ ? '#FCA5A5' : '#B91C1C'; c.fillText(v, el.x, el.y - 5); });
+      c.restore(); } };
+    st.charts.push(new Chart($('chNC7'), { type:'bar', data:{ labels: MESES.map(m => m.slice(0,3)), datasets:ds },
+      options:{ maintainAspectRatio:false, layout:{ padding:{ top:24 } }, interaction:{ mode:'index', intersect:false },
+        plugins:{ legend:{ ...leg, labels:{ ...leg.labels, sort:(a, b) => a.datasetIndex - b.datasetIndex } }, rotulos:{ on:false }, rotDash:{ on:false },
+          tooltip:{ ...tip, itemSort:(a, b) => a.datasetIndex - b.datasetIndex, filter: it => it.dataset.label !== 'Tendência' || it.raw != null,
+            callbacks:{ title: it => MESES[it[0].dataIndex] + '/' + ano,
+              label: it => it.datasetIndex === 0 ? ` ${it.raw} gravíssima(s) · ${pct(it.raw, totM[it.dataIndex])}% das ${totM[it.dataIndex]} NC(s) do mês` : it.dataset.label === 'Tendência' ? ` Tendência: ${fmtDec(it.raw)}` : ` ${it.dataset.label}: ${it.raw}`,
+              footer: it => gvM[it[0].dataIndex] ? 'Clique para ver os lançamentos' : '' } } },
+        scales:{ x:{ grid:{ display:false }, ticks:{ font:{ weight:'700' } } }, y:{ beginAtZero:true, grace:'20%', border:{ display:false }, grid:{ color:grade }, ticks:{ precision:0 }, title:{ display:true, text:'gravíssimas' } } },
+        onHover:hov, onClick:(e, el, ch) => { const r = pick(e, ch); if(!r.length) return; const i = r[0].index, m = gvAno.filter(x => x.data.slice(5,7) === pad(i+1));
+          if(m.length) ncLista(`🚨 Gravíssimas · ${MESES[i]}/${ano}`, m); else toast(`Nenhuma gravíssima em ${MESES[i]}/${ano}.`, 'ok'); } }, plugins:[rotGv] }));
+  }
   /* 2. Pareto */
   if(par.length) ncParetoChart(par, l.length, { esc_, grade, tip, hov, pick });
   /* 3. por colaborador */
