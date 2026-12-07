@@ -4183,16 +4183,17 @@ async function salvarPA(id){
       }
     }
     /* Salva sobre a versão mais recente: junta as etapas que outra pessoa incluiu/marcou enquanto esta janela estava aberta */
-    let salvo = null;
+    let salvo = null; const vers = new Set();
     for(let t = 0; t < 4 && !salvo; t++){
       const fr = (await sbFetch(`/rest/v1/plano_acao?id=eq.${id}&select=*`) || [])[0];
       if(!fr) throw new Error('Esta ação não existe mais (pode ter sido excluída). Clique em Atualizar.');
+      vers.add(fr.updated_at);
       const etM = paMesclar(st.paEtOrig || [], et, paEtapas(fr));
       const body = { ...o, etapas:etM, percentual: etM.length ? paPctEt(etM) : o.percentual };
       const r = await sbFetch(`/rest/v1/plano_acao?id=eq.${id}&updated_at=eq.${encodeURIComponent(fr.updated_at)}`, { method:'PATCH', body, headers:{ Prefer:'return=representation' } });
       if(r && r.length) salvo = r[0];
     }
-    if(!salvo) throw new Error('Outra pessoa está alterando esta ação agora. Feche, clique em Atualizar e tente de novo.');
+    if(!salvo) throw paErroGravar(vers, id, 'Outra pessoa está alterando esta ação agora. Feche, clique em Atualizar e tente de novo.');
     Object.assign(x, salvo);
     if(novoPrazo) Object.assign(x, await paAlterarPrazo(id, novoPrazo.ni, novoPrazo.nh, novoPrazo.nf, false));
     try{ db.planos = paRes(await sbAll('plano_acao','select=*&order=id')); }catch(e){}
@@ -4210,21 +4211,28 @@ async function paConcluir(id){
   if(!confirm(`Dar a ação #${id} como CONCLUÍDA?${pend ? `\n\n${pend} etapa(s) pendente(s) serão marcadas como entregues.` : ''}${ids.length > 1 ? `\n\nVale para as ${ids.length} cópias deste plano.` : ''}\n\nEla irá para Plano de Ação Concluído 5W2H.`)) return;
   try{
     for(const pid of ids){
-      let ok = false;
+      let ok = false; const vers = new Set();
       for(let t = 0; t < 4 && !ok; t++){
         const fr = (await sbFetch(`/rest/v1/plano_acao?id=eq.${pid}&select=*`) || [])[0];
         if(!fr) throw new Error('Esta ação não existe mais. Clique em Atualizar.');
+        vers.add(fr.updated_at);
         const agora = new Date().toISOString(), e = paEtapas(fr).map(s => s.ok ? { ...s } : { ...s, ok:true, em:agora });
         const body = { etapas:e, percentual:100, ...(fr.status === 'Cancelado' ? { status:'Não iniciado' } : {}), concluido_em: fr.concluido_em || agora };
         const r = await sbFetch(`/rest/v1/plano_acao?id=eq.${pid}&updated_at=eq.${encodeURIComponent(fr.updated_at)}`, { method:'PATCH', body, headers:{ Prefer:'return=representation' } });
         ok = !!(r && r.length);
       }
-      if(!ok) throw new Error('Outra pessoa está alterando esta ação agora. Tente de novo em instantes.');
+      if(!ok) throw paErroGravar(vers, pid, 'Outra pessoa está alterando esta ação agora. Tente de novo em instantes.');
     }
     try{ db.planos = paRes(await sbAll('plano_acao','select=*&order=id')); }catch(e){}
     (st.paAberto||new Set()).delete(id); montarNav(); paRefresh();
     toast('Ação concluída! Movida para Plano de Ação Concluído 5W2H.', 'ok');
   }catch(e){ toast(e.message, 'err'); paRefresh(); }
+}
+/* Gravação recusada: se a versão no banco não mudou entre as tentativas, não é outra pessoa alterando —
+   é o banco (permissão/RLS) que não deixa este login gravar. Antes aparecia sempre "Outra pessoa está alterando". */
+function paErroGravar(vers, id, msgConflito){
+  if(vers && vers.size > 1) return new Error(msgConflito);
+  return new Error(`O banco não permitiu gravar a ação #${id} com o seu login (${db.me && db.me.email || ''}). Avise o administrador: falta permissão de alteração na tabela plano_acao do Supabase para este usuário.`);
 }
 /* Junta as etapas: parte da versão atual do banco e aplica só o que ESTA pessoa mudou (incluiu, removeu, marcou ou desmarcou) */
 function paMesclar(orig, mine, fresh){
@@ -4365,10 +4373,11 @@ function paEtAdd(id, doComo){
 async function paEtRapido(id, op, val, marcado){
   const x = db.planos.find(p => p.id === id); if(!x) return;
   try{
-    let salvo = null;
+    let salvo = null; const vers = new Set();
     for(let t = 0; t < 4 && !salvo; t++){
       const fr = (await sbFetch(`/rest/v1/plano_acao?id=eq.${id}&select=*`) || [])[0];
       if(!fr) throw new Error('Esta ação não existe mais. Clique em Atualizar.');
+      vers.add(fr.updated_at);
       let e = paEtapas(fr).map(s => ({ ...s })); const agora = new Date().toISOString();
       if(op === 'add') val.forEach(t => { if(!e.some(s => s.t.trim() === t)) e.push({ t, ok:false, em:null }); });
       if(op === 'del') e = e.filter(s => s.t !== val);
@@ -4382,7 +4391,7 @@ async function paEtRapido(id, op, val, marcado){
       const r = await sbFetch(`/rest/v1/plano_acao?id=eq.${id}&updated_at=eq.${encodeURIComponent(fr.updated_at)}`, { method:'PATCH', body, headers:{ Prefer:'return=representation' } });
       if(r && r.length) salvo = r[0];
     }
-    if(!salvo) throw new Error('Outra pessoa está alterando esta ação agora. Tente de novo em instantes.');
+    if(!salvo) throw paErroGravar(vers, id, 'Outra pessoa está alterando esta ação agora. Tente de novo em instantes.');
     try{ db.planos = paRes(await sbAll('plano_acao','select=*&order=id')); }catch(e){ Object.assign(x, salvo); }
     montarNav();
     const fim = paEncerrada(salvo) && ['plano','planocal'].includes(st.page);
@@ -4632,12 +4641,18 @@ function ciConfirmarData(){
 }
 async function ciDarCiencia(){
   const c = st.ci; if(!c || c.etapa !== 'ciente') return;
-  const x = db.planos.find(p => p.id === c.id); $('ciOk').disabled = true;
+  const x = db.planos.find(p => p.id === c.id); if(!x){ st.ci = null; return abrirCiente(); }
+  const b0 = $('ciOk'); if(b0) b0.disabled = true;
   try{
-    let n;
-    if(c.fim) n = await paAlterarPrazo(x.id, x.inicio || null, x.horario ? x.horario.slice(0,5) : null, c.fim, true, c.mot);
-    else n = (await sbFetch(`/rest/v1/plano_acao?id=eq.${x.id}`, { method:'PATCH', body:{ ciente_em:new Date().toISOString() }, headers:{ Prefer:'return=representation' } }) || [])[0];
-    if(n){ const k = db.planos.findIndex(p => p.id === n.id); if(k >= 0) db.planos[k] = n; }
+    let n, erroGrav = null;
+    try{
+      if(c.fim) n = await paAlterarPrazo(x.id, x.inicio || null, x.horario ? x.horario.slice(0,5) : null, c.fim, true, c.mot);
+      else { const r = await sbFetch(`/rest/v1/plano_acao?id=eq.${x.id}`, { method:'PATCH', body:{ ciente_em:new Date().toISOString() }, headers:{ Prefer:'return=representation' } }); n = Array.isArray(r) ? r[0] : r; }
+    }catch(e){ erroGrav = e; }   /* ex.: "ciente já registrado" (dado em outro aparelho) — confere no banco abaixo */
+    /* Confere no banco: o PATCH bloqueado por permissão (RLS) volta vazio, sem erro — antes isso mostrava "Ciência registrada" e reabria a mesma tela */
+    if(!n || !n.ciente_em){ try{ n = (await sbFetch(`/rest/v1/plano_acao?id=eq.${x.id}&select=*`) || [])[0] || n; }catch(e){} }
+    if(!n || !n.ciente_em) throw erroGrav || new Error(`A ciência NÃO foi gravada: o banco não permitiu alterar a ação #${x.id} com o seu login. Avise o administrador (permissão de alteração da tabela plano_acao no Supabase).`);
+    { const k = db.planos.findIndex(p => p.id === n.id); if(k >= 0) db.planos[k] = n; }
     montarNav(); paRefresh();
     toast(c.fim ? `Ciência registrada com nova data prevista ${fmtD(c.fim)}.` : 'Ciência registrada.', 'ok');
     st.ci = null; abrirCiente();
@@ -4989,7 +5004,11 @@ async function carregarNC(){
 async function ncSyncPend(){
   if(!db.ncOk || !db.me) return;
   try{ const r = (await sbFetch('/rest/v1/rpc/nc_minhas_pendentes', { method:'POST', body:{} })) || [];
-    r.forEach(n => { const k = db.ncs.findIndex(y => y.id === n.id); if(k >= 0) db.ncs[k] = { ...db.ncs[k], ...n }; else db.ncs.push(n); }); }
+    r.forEach(n => { const k = db.ncs.findIndex(y => y.id === n.id); if(k >= 0) db.ncs[k] = { ...db.ncs[k], ...n }; else db.ncs.push(n); });
+    /* Pendências que só existem nesta tela (ciência dada em outro aparelho/aba): busca de novo no banco para não reabrir a janela à toa */
+    const velhas = (db.ncs||[]).filter(n => n.colaborador_id === db.me.id && n.exige_ciencia && !n.ciente_em && n.criado_por !== db.me.id && !r.some(y => y.id === n.id)).map(n => n.id);
+    if(velhas.length){ const f = (await sbFetch(`/rest/v1/nao_conformidades?id=in.(${velhas.join(',')})&select=*`)) || [];
+      f.forEach(n => { const k = db.ncs.findIndex(y => y.id === n.id); if(k >= 0) db.ncs[k] = { ...db.ncs[k], ...n }; }); } }
   catch(e){}
 }
 const ncSemBanco = () => '<div class="card empty">O Controle de Qualidade ainda não foi ativado no banco. Execute o <b>18_nao_conformidades.sql</b> no Supabase e clique em ↻ Atualizar.</div>';
@@ -5346,8 +5365,19 @@ async function ncDarCiencia(){
   if(cont && !obs) return toast('Para contestar, escreva a justificativa.', 'err');
   $('nciOk').disabled = true;
   try{
-    const r = ((await sbFetch('/rest/v1/rpc/nc_dar_ciencia', { method:'POST', body:{ p_id:id, p_obs:obs || null, p_contesta:cont } })) || [])[0];
-    const k = db.ncs.findIndex(n => n.id === id); if(r){ if(k >= 0) db.ncs[k] = r; else db.ncs.push(r); }
+    /* A função do banco pode devolver uma lista ou um único registro — antes só a lista era aceita,
+       então a ciência gravava no banco mas a tela continuava achando que estava pendente e reabria */
+    let res = null, erroRpc = null;
+    try{ res = await sbFetch('/rest/v1/rpc/nc_dar_ciencia', { method:'POST', body:{ p_id:id, p_obs:obs || null, p_contesta:cont } }); }
+    catch(e){ if(/contestar/i.test(e.message)) throw e; erroRpc = e; }  /* ex.: "ciência já registrada" em outro aparelho */
+    let r = Array.isArray(res) ? res[0] : res;
+    if(!r || !r.ciente_em){ try{ r = (await sbFetch(`/rest/v1/nao_conformidades?id=eq.${id}&select=*`) || [])[0] || r; }catch(e){} }
+    if(!r || !r.ciente_em){ /* a pessoa pode não enxergar a tabela toda: confere se saiu das pendentes dela */
+      let pend = null; try{ pend = await sbFetch('/rest/v1/rpc/nc_minhas_pendentes', { method:'POST', body:{} }); }catch(e){}
+      if(Array.isArray(pend) && !pend.some(n => n.id === id)) r = { ...((db.ncs||[]).find(n => n.id === id) || { id }), ciente_em:new Date().toISOString(), ciente_obs:obs || null, ciente_contesta:cont };
+    }
+    if(!r || !r.ciente_em) throw erroRpc || new Error(`A ciência NÃO foi gravada para a não conformidade #${id}. Avise o administrador (função nc_dar_ciencia no Supabase).`);
+    const k = db.ncs.findIndex(n => n.id === id); if(k >= 0) db.ncs[k] = { ...db.ncs[k], ...r }; else db.ncs.push(r);
     toast(cont ? 'Contestação registrada.' : 'Ciência registrada. Obrigado!', 'ok');
     st.ncCi = null; ncRefresh(); ncAbrirCiencia();
   }catch(e){ toast(e.message, 'err'); const b = $('nciOk'); if(b) b.disabled = false; }
