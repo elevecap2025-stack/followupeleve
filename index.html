@@ -5573,7 +5573,7 @@ function ncConcluirAbrir(id, depois, vol){
       <div class="nc-ci-sec"><span>O que aconteceu</span><div>${esc(x.descricao || '')}</div></div>
       <div class="nc-ci-sec"><span>O que foi feito <em>(opcional)</em></span><textarea id="ncoObs" rows="3" placeholder="Ex.: conferido com o cliente e corrigido no pedido"></textarea></div>
       <label class="nc-ci-ck" id="ncoCkL"><input type="checkbox" id="ncoCk" onchange="if(this.checked) $('ncoCkL').classList.remove('need')"> ${sou ? 'Estou ciente desta não conformidade e confirmo que ela foi tratada' : 'Confirmo que esta não conformidade foi tratada e pode ser concluída'}</label>
-      <div class="small muted">Ela fica como <b>Concluída</b> sem plano de ação, com a data de hoje, e o lead time para de contar.${sou && x.exige_ciencia && !x.ciente_em ? ' Isso também registra a sua ciência.' : ''}</div>
+      <div class="small muted">Ela fica como <b>Concluída</b> sem plano de ação, com a data de hoje, e o lead time para de contar.${sou && x.exige_ciencia && !x.ciente_em ? ' Isso também registra a sua ciência.' : ''} <span style="opacity:.55">· versão 08/12-c</span></div>
       <div class="nc-co-err" id="ncoErr"></div>
     </div>`,
     `${st.ncCoVol ? `<button class="btn sec" onclick="ncCoVoltar()">‹ Voltar à lista</button>` : ''}<button class="btn sec" onclick="fecharModal()">${fila ? 'Ver depois' : 'Cancelar'}</button><button class="btn ok" id="ncoOk" onclick="ncConcluir()">✔ Dar ciência e concluir</button>`, true,
@@ -5592,13 +5592,21 @@ async function ncConcluir(){
     let res = null, erroRpc = null;
     try{ res = await sbFetch('/rest/v1/rpc/nc_concluir', { method:'POST', body:{ p_id:id, p_obs:obs || null, p_reabrir:false } }); }
     catch(e){ erroRpc = e; }
+    const jaConc = !!(erroRpc && /j[aá] foi conclu/i.test(erroRpc.message));   /* concluída antes (outro aparelho/aba): a tela é que estava desatualizada */
     let r = Array.isArray(res) ? res[0] : (res && typeof res === 'object' ? res : null);
     if(!r || !r.concluida_em){ try{ r = (await sbFetch(`/rest/v1/nao_conformidades?id=eq.${id}&select=*`) || [])[0] || r; }catch(e){} }
+    /* Função do banco falhou (ex.: não encontrada / sem permissão): tenta gravar direto na tabela */
+    if((!r || !r.concluida_em) && erroRpc && !jaConc && !/plano de a[cç][aã]o/i.test(erroRpc.message)){
+      const agora = new Date().toISOString(), atual = (db.ncs||[]).find(n => n.id === id) || {};
+      const o = { concluida_em:agora, concluida_por:db.me.id, conclusao_obs:obs || null };
+      if(atual.colaborador_id === db.me.id && !atual.ciente_em){ o.ciente_em = agora; o.ciente_obs = obs || null; }
+      try{ const p = await api.upd('nao_conformidades', id, o); if(p && p.concluida_em) r = p; }catch(e){}
+    }
     if(!r || !r.concluida_em){ /* a pessoa pode não enxergar a tabela toda: confere se saiu das atrasadas dela */
       let atr = null; try{ atr = await sbFetch('/rest/v1/rpc/nc_minhas_atrasadas', { method:'POST', body:{} }); }catch(e){}
       const aindaLa = Array.isArray(atr) ? atr.find(n => n.id === id) : null;
       if(aindaLa && aindaLa.concluida_em) r = aindaLa;
-      else if(Array.isArray(atr) && !aindaLa && !erroRpc) r = { ...((db.ncs||[]).find(n => n.id === id) || { id }), concluida_em:new Date().toISOString(), concluida_por:db.me.id, conclusao_obs:obs || null };
+      else if(Array.isArray(atr) && !aindaLa && (!erroRpc || jaConc)) r = { ...((db.ncs||[]).find(n => n.id === id) || { id }), concluida_em:new Date().toISOString(), concluida_por:db.me.id, conclusao_obs:obs || null };
     }
     if(!r || !r.concluida_em) throw erroRpc ? new Error(`O banco recusou a conclusão da não conformidade #${id}: ${erroRpc.message}`)
       : new Error(`A conclusão NÃO foi gravada na não conformidade #${id}. Avise o administrador (função nc_concluir no Supabase).`);
