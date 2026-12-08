@@ -557,6 +557,10 @@ body.dark .pc-soma.ok{color:#86EFAC}body.dark .pc-soma.warn{color:#FCD34D}
 .nc-ci-sec textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surf);color:var(--tx)}
 .nc-ci-ck{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:10px;cursor:pointer}
 .nc-ci-ck input{accent-color:var(--bad);width:16px;height:16px}
+.nc-ci-ck.need{background:#FEF2F2;border:2px solid #DC2626;border-radius:8px;padding:8px 10px;color:#B91C1C;animation:ncShake .35s}
+@keyframes ncShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.nc-co-err{display:none;margin-top:10px;border:1px solid #FCA5A5;border-left:5px solid #DC2626;background:#FEF2F2;color:#991B1B;border-radius:10px;padding:10px 12px;font-size:13px}
+.nc-co-err.show{display:block}
 .nc-ci-box{border-radius:10px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--warnl)}
 .nc-ci-box.ok{border-left-color:var(--ok);background:var(--okl)}.nc-ci-box.bad{border-left-color:var(--bad);background:var(--badl)}
 body.dark .nc-ci-box{background:var(--surf2)}
@@ -5057,7 +5061,14 @@ async function ncSyncPend(){
   catch(e){}
   /* Atrasadas sem plano de ação: a pessoa dá ciência e conclui (busca mesmo que ela não enxergue a lista toda) */
   if(db.nc25Ok){ try{ const a = (await sbFetch('/rest/v1/rpc/nc_minhas_atrasadas', { method:'POST', body:{} })) || [];
-    a.forEach(n => { const k = db.ncs.findIndex(y => y.id === n.id); if(k >= 0) db.ncs[k] = { ...db.ncs[k], ...n }; else db.ncs.push(n); }); }catch(e){} }
+    a.forEach(n => { const k = db.ncs.findIndex(y => y.id === n.id); if(k >= 0) db.ncs[k] = { ...db.ncs[k], ...n }; else db.ncs.push(n); });
+    /* Atrasadas que só existem nesta tela (concluídas em outro aparelho/aba): busca de novo no banco */
+    const velhasA = ncPendConc().filter(n => !a.some(y => y.id === n.id)).map(n => n.id);
+    if(velhasA.length){ const f = (await sbFetch(`/rest/v1/nao_conformidades?id=in.(${velhasA.join(',')})&select=*`)) || [];
+      f.forEach(n => { const k = db.ncs.findIndex(y => y.id === n.id); if(k >= 0) db.ncs[k] = { ...db.ncs[k], ...n }; }); }
+  }catch(e){} }
+  /* Concluídas nesta sessão: se o banco devolver a linha sem concluida_em (função antiga), mantém a conclusão para não reabrir a mesma tela */
+  if(st.ncConcLocal) (db.ncs||[]).forEach(n => { if(st.ncConcLocal[n.id] && !n.concluida_em && !n.plano_id) n.concluida_em = st.ncConcLocal[n.id]; });
 }
 const ncSemBanco = () => '<div class="card empty">O Controle de Qualidade ainda não foi ativado no banco. Execute o <b>18_nao_conformidades.sql</b> no Supabase e clique em ↻ Atualizar.</div>';
 const ncAvisoSg = () => db.ncSgOk ? '' : '<div class="box-info" style="margin-bottom:12px">Para usar <b>subgrupos</b>, a <b>ciência do colaborador</b> e os <b>critérios do pódio</b>, execute o <b>19_nc_subgrupos_ciencia.sql</b> no Supabase e clique em ↻ Atualizar.</div>';
@@ -5561,24 +5572,47 @@ function ncConcluirAbrir(id, depois, vol){
       <div class="nc-ci-grid"><div><span>Urgência</span>${ncTag(x.urgencia, NC_URG_CLS)}</div><div><span>Previsão de término</span><b>${x.previsao ? fmtD(x.previsao) : '—'}</b></div><div><span>Lead time</span><b>${ncLead(x)} dia(s)</b></div></div>
       <div class="nc-ci-sec"><span>O que aconteceu</span><div>${esc(x.descricao || '')}</div></div>
       <div class="nc-ci-sec"><span>O que foi feito <em>(opcional)</em></span><textarea id="ncoObs" rows="3" placeholder="Ex.: conferido com o cliente e corrigido no pedido"></textarea></div>
-      <label class="nc-ci-ck"><input type="checkbox" id="ncoCk" onchange="$('ncoOk').disabled=!this.checked"> ${sou ? 'Estou ciente desta não conformidade e confirmo que ela foi tratada' : 'Confirmo que esta não conformidade foi tratada e pode ser concluída'}</label>
+      <label class="nc-ci-ck" id="ncoCkL"><input type="checkbox" id="ncoCk" onchange="if(this.checked) $('ncoCkL').classList.remove('need')"> ${sou ? 'Estou ciente desta não conformidade e confirmo que ela foi tratada' : 'Confirmo que esta não conformidade foi tratada e pode ser concluída'}</label>
       <div class="small muted">Ela fica como <b>Concluída</b> sem plano de ação, com a data de hoje, e o lead time para de contar.${sou && x.exige_ciencia && !x.ciente_em ? ' Isso também registra a sua ciência.' : ''}</div>
+      <div class="nc-co-err" id="ncoErr"></div>
     </div>`,
-    `${st.ncCoVol ? `<button class="btn sec" onclick="ncCoVoltar()">‹ Voltar à lista</button>` : ''}<button class="btn sec" onclick="fecharModal()">${fila ? 'Ver depois' : 'Cancelar'}</button><button class="btn ok" id="ncoOk" disabled onclick="ncConcluir()">✔ Dar ciência e concluir</button>`, true,
+    `${st.ncCoVol ? `<button class="btn sec" onclick="ncCoVoltar()">‹ Voltar à lista</button>` : ''}<button class="btn sec" onclick="fecharModal()">${fila ? 'Ver depois' : 'Cancelar'}</button><button class="btn ok" id="ncoOk" onclick="ncConcluir()">✔ Dar ciência e concluir</button>`, true,
     () => { st.ncCo = null; if(st.ncCoFila) seguir(); });
 }
 function ncCoVoltar(){ const d = st.ncCoVol; st.ncCoVol = null; st.ncCoFila = false; if(d) ncDrill(d.titulo, d.ids); else fecharModal(); }
 async function ncConcluir(){
-  const id = st.ncCo; if(!id) return; if(!$('ncoCk').checked) return toast('Marque a confirmação para concluir.', 'err');
+  const id = st.ncCo; if(!id) return;
+  const ck = $('ncoCk'), erBox = $('ncoErr'); if(erBox){ erBox.classList.remove('show'); erBox.textContent = ''; }
+  if(!ck.checked){ const l = $('ncoCkL'); if(l){ l.classList.remove('need'); void l.offsetWidth; l.classList.add('need'); }
+    return toast('Marque a caixa "Estou ciente…" antes de concluir.', 'err'); }
   const obs = $('ncoObs').value.trim(), b = $('ncoOk'); b.disabled = true; b.textContent = 'Concluindo…';
   try{
-    const res = await sbFetch('/rest/v1/rpc/nc_concluir', { method:'POST', body:{ p_id:id, p_obs:obs || null, p_reabrir:false } });
-    const r = Array.isArray(res) ? res[0] : res; if(!r || !r.concluida_em) throw new Error(`A conclusão NÃO foi gravada na não conformidade #${id}. Avise o administrador (função nc_concluir no Supabase).`);
+    /* A função do banco pode devolver lista, registro único, só o id ou nada — e um 2º clique/outro aparelho pode dar "já concluída".
+       Antes, qualquer resposta sem concluida_em virava erro e a tela continuava achando que estava pendente. Agora confere no banco. */
+    let res = null, erroRpc = null;
+    try{ res = await sbFetch('/rest/v1/rpc/nc_concluir', { method:'POST', body:{ p_id:id, p_obs:obs || null, p_reabrir:false } }); }
+    catch(e){ erroRpc = e; }
+    let r = Array.isArray(res) ? res[0] : (res && typeof res === 'object' ? res : null);
+    if(!r || !r.concluida_em){ try{ r = (await sbFetch(`/rest/v1/nao_conformidades?id=eq.${id}&select=*`) || [])[0] || r; }catch(e){} }
+    if(!r || !r.concluida_em){ /* a pessoa pode não enxergar a tabela toda: confere se saiu das atrasadas dela */
+      let atr = null; try{ atr = await sbFetch('/rest/v1/rpc/nc_minhas_atrasadas', { method:'POST', body:{} }); }catch(e){}
+      const aindaLa = Array.isArray(atr) ? atr.find(n => n.id === id) : null;
+      if(aindaLa && aindaLa.concluida_em) r = aindaLa;
+      else if(Array.isArray(atr) && !aindaLa && !erroRpc) r = { ...((db.ncs||[]).find(n => n.id === id) || { id }), concluida_em:new Date().toISOString(), concluida_por:db.me.id, conclusao_obs:obs || null };
+    }
+    if(!r || !r.concluida_em) throw erroRpc ? new Error(`O banco recusou a conclusão da não conformidade #${id}: ${erroRpc.message}`)
+      : new Error(`A conclusão NÃO foi gravada na não conformidade #${id}. Avise o administrador (função nc_concluir no Supabase).`);
+    if(db.me && r.colaborador_id === db.me.id && !r.ciente_em && (r.exige_ciencia || ((db.ncs||[]).find(n => n.id === id) || {}).exige_ciencia)) r = { ...r, ciente_em:r.concluida_em };
     const k = db.ncs.findIndex(n => n.id === id); if(k >= 0) db.ncs[k] = { ...db.ncs[k], ...r }; else db.ncs.push(r);
+    st.ncConcLocal = st.ncConcLocal || {}; st.ncConcLocal[id] = r.concluida_em;
     toast(`Não conformidade #${id} concluída.`, 'ok');
     const fila = st.ncCoFila, vol = st.ncCoVol; st.ncCo = null; st.ncCoVol = null; ncRefresh();
     if(fila) ncConcluirAbrir(null); else { st.ncCoFila = false; fecharModal(true); if(vol) ncDrill(vol.titulo, vol.ids); }
-  }catch(e){ toast(e.message, 'err'); const bb = $('ncoOk'); if(bb){ bb.disabled = false; bb.textContent = '✔ Dar ciência e concluir'; } }
+  }catch(e){
+    toast(e.message, 'err');
+    const eb = $('ncoErr'); if(eb){ eb.innerHTML = '<b>Não foi possível concluir.</b><br>' + esc(e.message) + '<div class="small" style="margin-top:4px">Tire um print desta mensagem e envie ao administrador.</div>'; eb.classList.add('show'); }
+    const bb = $('ncoOk'); if(bb){ bb.disabled = false; bb.textContent = '✔ Dar ciência e concluir'; }
+  }
 }
 async function ncReabrir(id){
   const x = (db.ncs||[]).find(n => n.id === id); if(!x || !confirm(`Reabrir a não conformidade #${id}?\nEla volta a ficar em aberto e o lead time volta a contar.`)) return;
