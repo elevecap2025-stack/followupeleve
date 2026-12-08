@@ -638,6 +638,46 @@ body.dark .nc-gv-card{border-color:rgba(220,38,38,.45);background:linear-gradien
 .ncd-act{display:flex;flex-direction:column;gap:5px}
 .ncd-act .btn{justify-content:center;white-space:nowrap}
 
+/* ---------- Valor das não conformidades (custo potencial x prejuízo real) ---------- */
+.nc-cu-card{border:1px solid #FCD34D;border-top:4px solid #D97706;background:linear-gradient(180deg,#FFFBEB 0,var(--surf) 140px);margin-bottom:14px}
+body.dark .nc-cu-card{border-color:rgba(217,119,6,.45);background:linear-gradient(180deg,rgba(217,119,6,.10) 0,var(--surf) 140px)}
+.nc-cu-card h3{color:#92400E} body.dark .nc-cu-card h3{color:#FCD34D}
+.nc-cu-boxes{display:grid;grid-template-columns:1.25fr 1.25fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.nc-cu-big{border-radius:14px;padding:12px 16px;color:#fff;cursor:pointer;transition:filter .15s,opacity .15s}
+.nc-cu-big:hover{filter:brightness(1.07)}
+.nc-cu-big.pot{background:linear-gradient(135deg,#D97706 0%,#92400E 100%);box-shadow:0 8px 22px rgba(180,83,9,.28)}
+.nc-cu-big.real{background:linear-gradient(135deg,#DC2626 0%,#7F1D1D 100%);box-shadow:0 8px 22px rgba(185,28,28,.28)}
+.nc-cu-big.dim{opacity:.55}
+.nc-cu-big span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.nc-cu-big b{display:block;font-size:30px;line-height:1.15;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nc-cu-big small{font-size:12px;color:rgba(255,255,255,.9)}
+.nc-cu-mini{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surf)}
+.nc-cu-mini.click{cursor:pointer}.nc-cu-mini.click:hover{border-color:#D97706}
+.nc-cu-mini span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.nc-cu-mini>b{display:block;font-size:21px;font-weight:800;color:var(--tx);white-space:nowrap}
+.nc-cu-mini small{font-size:11.5px;color:var(--mut)}
+@media(max-width:1100px){.nc-cu-boxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.nc-cu-boxes{grid-template-columns:1fr}}
+.form select.nc-prej-req,.form input.nc-prej-req{border-color:#D97706;box-shadow:0 0 0 3px rgba(217,119,6,.18)}
+.nc-prejv{border:1px dashed #FCA5A5;border-radius:10px;padding:8px 12px;background:#FFF5F5}
+body.dark .nc-prejv{background:rgba(220,38,38,.08);border-color:rgba(220,38,38,.4)}
+.nc-prejv-r{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.nc-prejv-r input{max-width:220px}
+.nc-prejv input[readonly]{background:var(--surf2);font-weight:700;color:var(--bad)}
+/* ---------- Concluir sem plano de ação ---------- */
+.nc-co-box{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid #86EFAC;border-left:5px solid var(--ok);background:#F0FDF4;border-radius:10px;padding:10px 12px;font-size:13px}
+.nc-co-box.late{border-color:#FCA5A5;border-left-color:#DC2626;background:#FEF2F2}
+.nc-co-box .small{color:var(--mut);margin-top:2px}
+body.dark .nc-co-box{background:rgba(22,163,74,.10);border-color:rgba(22,163,74,.4)} body.dark .nc-co-box.late{background:rgba(220,38,38,.10);border-color:rgba(220,38,38,.45)}
+/* ---------- Excluir subgrupo: remanejar as não conformidades ---------- */
+.ncp-it.del{border-color:#DC2626;box-shadow:0 0 0 3px rgba(220,38,38,.15)}
+.ncp-form .nc-mig-aviso{margin:4px 0 6px}
+.ncp-form .nc-mig-l{margin-top:2px}
+.ncp-form select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surf);color:var(--tx)}
+.nc-mig-aviso{border:1px solid #FCA5A5;border-left:5px solid #DC2626;background:#FEF2F2;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45}
+.nc-mig-aviso>div{margin-top:4px}
+body.dark .nc-mig-aviso{background:rgba(220,38,38,.10);border-color:rgba(220,38,38,.45)}
+.nc-mig-l{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:4px;background:var(--surf2)}
+.nc-mig-l>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ---------- Tela de lançamentos (colunas uniformes) ---------- */
 .nc-barra{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-2px 0 10px}
 .nc-tbl table{table-layout:fixed;min-width:980px}
@@ -1254,7 +1294,7 @@ const st = { page:'painel', emp:'', charts:[], call:null, hlLig:null, avisoAniv:
   aniv:{ tab:'hoje', emp:'', cls:'', dia:'', mes:mesAtual().slice(5), ano:new Date().getFullYear() },
   pcal:{ mes:mesAtual(), pessoa:'', modo:'ambos' },
   nc:{ de:'', ate:'', colab:'', tipo:'', sg:'', status:'', urg:'', grav:'', q:'' },
-  ncd:{ ano:new Date().getFullYear(), mes:'', colab:'', par:'sg' }, nct:{ sg:'', q:'' }, ncVisto:new Set()
+  ncd:{ ano:new Date().getFullYear(), mes:'', colab:'', par:'sg', cu:'ambos' }, nct:{ sg:'', q:'' }, ncVisto:new Set(), ncCoVisto:new Set()
 };
 const isAdmin = () => db.me && db.me.perfil === 'admin';
 /* Um login pode estar vinculado a várias vendedoras (de uma ou mais empresas) — tabela usuario_vendedoras */
@@ -1409,7 +1449,8 @@ async function boot(){
     const aniv = () => { if(!st.avisoAniv && pode('aniversariantes')){ st.avisoAniv = true; avisoAniversariantes(); } };
     const dia = () => avisoEntrega(() => avisoDia(aniv));
     const cob = () => cobPend().length || cobRespostas().length ? cobAviso(dia) : dia();
-    const ncCi = () => ncPend().length ? ncAbrirCiencia(cob) : cob();
+    const ncCo = () => ncPendConc().length ? ncConcluirAbrir(null, cob) : cob();
+    const ncCi = () => ncPend().length ? ncAbrirCiencia(ncCo) : ncCo();
     if(paPend().length) abrirCiente(ncCi); else ncCi();
   }catch(e){ toast(e.message, 'err'); if(!S) mostrarLogin(e.message); }
   finally{ loading(false); }
@@ -3979,7 +4020,7 @@ const rotDash = { id:'rotDash', afterDatasetsDraw(ch, a, opt){
   if(!opt || !opt.on) return;
   const ctx = ch.ctx, hz = ch.options.indexAxis === 'y', stk = !!(ch.options.scales.x && ch.options.scales.x.stacked);
   const tx = getComputedStyle(document.body).getPropertyValue('--tx').trim() || '#1F2328', fmt = opt.fmt || (v => fmtN(v));
-  ctx.save(); ctx.font = "700 11px 'Segoe UI',system-ui,Arial,sans-serif";
+  ctx.save(); ctx.font = `700 ${opt.fonte || 11}px 'Segoe UI',system-ui,Arial,sans-serif`;
   const tot = [];
   ch.data.datasets.forEach((ds, i) => {
     if(!ch.isDatasetVisible(i)) return;
@@ -4996,6 +5037,10 @@ async function carregarNC(){
   db.ncCiOk = db.ncOk && db.ncSgOk;
   /* Gravíssima: coluna nao_conformidades.gravissima (23_nc_gravissima.sql) */
   if(db.ncOk){ try{ await sbFetch('/rest/v1/nao_conformidades?select=gravissima&limit=1'); db.ncGrOk = true; }catch(e){ db.ncGrOk = false; } } else db.ncGrOk = false;
+  /* Custo e prejuízo: colunas nao_conformidades.custo e houve_prejuizo (24_nc_custo_prejuizo.sql) */
+  if(db.ncOk){ try{ await sbFetch('/rest/v1/nao_conformidades?select=custo,houve_prejuizo&limit=1'); db.ncCuOk = true; }catch(e){ db.ncCuOk = false; } } else db.ncCuOk = false;
+  /* Concluir sem plano + prejuízo parcial: colunas concluida_em/concluida_por/conclusao_obs/prejuizo_valor (25_nc_concluir_prejuizo_parcial.sql) */
+  if(db.ncOk){ try{ await sbFetch('/rest/v1/nao_conformidades?select=concluida_em,prejuizo_valor&limit=1'); db.nc25Ok = true; }catch(e){ db.nc25Ok = false; } } else db.nc25Ok = false;
   await ncSyncPend();
   try{ const c = await sbAll('app_config','select=*&chave=eq.podio'); if(c[0] && c[0].valor) db.podioCfg = c[0].valor; db.cfgOk = true; }
   catch(e){ db.cfgOk = false; try{ const l = JSON.parse(localStorage.getItem('cap_podio_cfg')); if(l) db.podioCfg = l; }catch(_){} }
@@ -5010,10 +5055,30 @@ async function ncSyncPend(){
     if(velhas.length){ const f = (await sbFetch(`/rest/v1/nao_conformidades?id=in.(${velhas.join(',')})&select=*`)) || [];
       f.forEach(n => { const k = db.ncs.findIndex(y => y.id === n.id); if(k >= 0) db.ncs[k] = { ...db.ncs[k], ...n }; }); } }
   catch(e){}
+  /* Atrasadas sem plano de ação: a pessoa dá ciência e conclui (busca mesmo que ela não enxergue a lista toda) */
+  if(db.nc25Ok){ try{ const a = (await sbFetch('/rest/v1/rpc/nc_minhas_atrasadas', { method:'POST', body:{} })) || [];
+    a.forEach(n => { const k = db.ncs.findIndex(y => y.id === n.id); if(k >= 0) db.ncs[k] = { ...db.ncs[k], ...n }; else db.ncs.push(n); }); }catch(e){} }
 }
 const ncSemBanco = () => '<div class="card empty">O Controle de Qualidade ainda não foi ativado no banco. Execute o <b>18_nao_conformidades.sql</b> no Supabase e clique em ↻ Atualizar.</div>';
 const ncAvisoSg = () => db.ncSgOk ? '' : '<div class="box-info" style="margin-bottom:12px">Para usar <b>subgrupos</b>, a <b>ciência do colaborador</b> e os <b>critérios do pódio</b>, execute o <b>19_nc_subgrupos_ciencia.sql</b> no Supabase e clique em ↻ Atualizar.</div>';
 const ncAvisoGv = () => db.ncGrOk ? '' : '<div class="box-info" style="margin-bottom:12px">🚨 Para marcar não conformidades como <b>GRAVÍSSIMAS</b> (destaque em vermelho e gráfico próprio no dashboard), execute o <b>23_nc_gravissima.sql</b> no Supabase e clique em ↻ Atualizar.</div>';
+const ncAviso25 = () => db.nc25Ok || !db.ncOk ? '' : '<div class="box-info" style="margin-bottom:12px">✔ Para <b>concluir não conformidades sem plano de ação</b> (com ciência) e lançar <b>prejuízo parcial</b>, execute o <b>25_nc_concluir_prejuizo_parcial.sql</b> no Supabase e clique em ↻ Atualizar.</div>';
+const ncAvisoCu = () => db.ncCuOk ? '' : '<div class="box-info" style="margin-bottom:12px">💰 Para lançar o <b>custo da não conformidade</b> e se <b>houve prejuízo</b> (com o gráfico de valor por mês no dashboard), execute o <b>24_nc_custo_prejuizo.sql</b> no Supabase e clique em ↻ Atualizar.</div>';
+/* Custo: quanto a não conformidade custa ou poderia custar · houve_prejuizo: true = aconteceu, false = foi evitado, null = não informado */
+const ncCusto = n => db.ncCuOk && n ? Number(n.custo) || 0 : 0;
+const ncReal = n => db.ncCuOk && !!n && n.houve_prejuizo === true;
+/* Prejuízo real: total = custo da NC · parcial = valor informado (prejuizo_valor) */
+const ncCustoReal = n => !ncReal(n) ? 0 : db.nc25Ok && n.prejuizo_valor != null ? Number(n.prejuizo_valor) || 0 : ncCusto(n);
+const ncParcial = n => ncReal(n) && db.nc25Ok && n.prejuizo_valor != null && Number(n.prejuizo_valor) < ncCusto(n);
+const ncEvitado = n => db.ncCuOk && n && n.houve_prejuizo != null ? Math.max(0, ncCusto(n) - ncCustoReal(n)) : 0;
+/* R$ compacto para rótulos de gráfico: R$ 850 · R$ 12,5 mil · R$ 1,2 mi */
+const fmtBRLc = v => { v = Number(v) || 0; const a = Math.abs(v);
+  return a >= 1e6 ? 'R$ ' + (v/1e6).toLocaleString('pt-BR', { maximumFractionDigits:1 }) + ' mi' : a >= 1e3 ? 'R$ ' + (v/1e3).toLocaleString('pt-BR', { maximumFractionDigits:1 }) + ' mil' : 'R$ ' + Math.round(v).toLocaleString('pt-BR'); };
+function ncPrejTag(n){
+  if(!db.ncCuOk || !n) return '';
+  if(ncParcial(n)) return `<span class="tag parc" title="Prejuízo parcial: ${esc(fmtBRL(ncCustoReal(n)))} de ${esc(fmtBRL(ncCusto(n)))}">Prejuízo parcial</span>`;
+  return n.houve_prejuizo === true ? '<span class="tag bad" title="O prejuízo aconteceu por completo">Prejuízo total</span>' : n.houve_prejuizo === false ? '<span class="tag ok" title="O prejuízo foi evitado">Evitado</span>' : '';
+}
 /* Gravíssima = impacta diretamente o resultado da empresa */
 const ncGrav = n => !!(db.ncGrOk && n && n.gravissima);
 const ncGvTag = () => '<span class="nc-gv-tag" title="Não conformidade gravíssima: impacta diretamente o resultado da empresa">🚨 Gravíssima</span>';
@@ -5035,13 +5100,19 @@ function ncCiTag(n){
   return `<span class="tag ${n.ciente_contesta ? 'bad' : 'ok'}" title="${esc(n.ciente_obs || '')}">${n.ciente_contesta ? 'Contestada' : 'Ciente'} ${fmtDH(n.ciente_em).slice(0,10)}</span>`;
 }
 const ncPlano = n => n.plano_id ? (db.planos||[]).find(p => p.id === n.plano_id) : null;
-function ncFim(n){ const p = ncPlano(n); return p && paStatus(p) === 'Concluído' && p.concluido_em ? dataDeTs(p.concluido_em) : null; }
+/* Conclusão: pelo plano de ação vinculado ou, sem plano, pela conclusão direta com ciência (concluida_em) */
+function ncFim(n){ if(n.concluida_em && !n.plano_id) return dataDeTs(n.concluida_em); const p = ncPlano(n); return p && paStatus(p) === 'Concluído' && p.concluido_em ? dataDeTs(p.concluido_em) : null; }
+const ncPodeConcluir = n => !!(db.nc25Ok && n && db.me && !n.plano_id && !ncFim(n) && (ncPodeEditar(n) || n.colaborador_id === db.me.id));
+/* Atrasadas sem plano do colaborador logado: abre para ele dar ciência e concluir */
+const ncPendConc = () => db.me && db.nc25Ok ? (db.ncs||[]).filter(n => n.colaborador_id === db.me.id && !n.plano_id && !ncFim(n) && ncStatus(n) === 'Atrasada') : [];
+const ncConcSemPlano = n => !!(n && n.concluida_em && !n.plano_id);
 function ncStatus(n){ if(ncFim(n)) return 'Concluída'; if(n.previsao && n.previsao < hoje()) return 'Atrasada'; return n.plano_id ? 'Em tratamento' : 'Aberta'; }
 /* Lead time: da data da não conformidade até a conclusão do plano de ação vinculado (sem conclusão = até hoje) */
 const ncLead = n => Math.max(0, diasEntre(n.data, ncFim(n) || hoje()));
 const ncPodeEditar = n => !n || isAdmin() || n.criado_por === db.me.id;
 const ncTag = (v, m) => v ? `<span class="tag ${m[v]||''}">${esc(v)}</span>` : '<span class="muted">—</span>';
 function ncPlanoHtml(n){
+  if(ncConcSemPlano(n)) return `<span class="tag ok" title="Concluída sem plano de ação por ${esc(pessoaNome(n.concluida_por))}${n.conclusao_obs ? ': ' + esc(n.conclusao_obs) : ''}">✔ Concluída sem plano</span><div class="small muted">${fmtD(dataDeTs(n.concluida_em))}</div>`;
   if(!n.plano_id) return '<span class="muted">Sem plano</span>';
   const p = ncPlano(n);
   return p ? `<a href="#" onclick="event.preventDefault();pcalAbrir(${p.id})"><b>#${p.id}</b></a> <span class="tag ${PA_TAG[paStatus(p)]||''}">${esc(paStatus(p))}</span><div style="min-width:110px">${paBar(p).split('<div class="pa-bar-l">')[0]}</div>`
@@ -5067,6 +5138,8 @@ const NC_COLS = [
     pdf: x => (ncGrav(x) ? '[GRAVISSIMA] ' : '') + (db.ncSgOk ? '[' + ncSgNome(ncSgIdDe(x)) + '] ' : '') + ncTipoNome(x.tipo_id) + ' - ' + (x.descricao||''), pw:70 },
   { k:'imp',    t:'Impacto para a empresa',  w:'26%',      fixo:true, td: x => `${ncTag(x.impacto_nivel, NC_IMP_CLS)}${x.impacto ? `<div class="nc-clamp muted" onclick="this.classList.toggle('open')" title="Clique para ver o texto completo">${esc(x.impacto)}</div>` : ''}`,
     pdf: x => [x.impacto_nivel, x.impacto].filter(Boolean).join(' - '), pw:55 },
+  { k:'custo',  t:'Custo / prejuízo',        w:'124px', num:true, so: () => db.ncCuOk, td: x => ncCusto(x) || x.houve_prejuizo != null ? `<b>${ncCusto(x) ? fmtBRL(ncCusto(x)) : '—'}</b>${ncParcial(x) ? `<div class="small" style="color:var(--bad)">real ${fmtBRL(ncCustoReal(x))}</div>` : ''}${ncPrejTag(x) ? '<div style="margin-top:4px">' + ncPrejTag(x) + '</div>' : ''}` : '<span class="muted">—</span>',
+    pdf: x => (ncCusto(x) ? fmtBRL(ncCusto(x)) : '-') + (ncParcial(x) ? ' (parcial: ' + fmtBRL(ncCustoReal(x)) + ')' : x.houve_prejuizo === true ? ' (total)' : x.houve_prejuizo === false ? ' (evitado)' : ''), pw:24 },
   { k:'urg',    t:'Urgência',                w:'100px', td: x => ncTag(x.urgencia, NC_URG_CLS), pdf: x => x.urgencia || '', pw:16 },
   { k:'plano',  t:'Plano de ação',           w:'150px', td: x => ncPlanoHtml(x), pdf: x => { const p = ncPlano(x); return p ? '#' + p.id + ' ' + paStatus(p) + ' (' + paPct(p) + '%)' : x.plano_id ? '#' + x.plano_id : 'Sem plano'; }, pw:26 },
   { k:'prev',   t:'Previsão término',        w:'112px', td: x => x.previsao ? fmtD(x.previsao) : '<span class="muted">—</span>', pdf: x => x.previsao ? fmtD(x.previsao) : '-', pw:19 },
@@ -5076,7 +5149,8 @@ const NC_COLS = [
 ];
 const NC_COLS_OCULTAS_PADRAO = ['data','urg'];
 function ncColsOcultas(){ try{ const v = JSON.parse(localStorage.getItem('eleve_nc_cols_ocultas')); if(Array.isArray(v)) return v; }catch(e){} return NC_COLS_OCULTAS_PADRAO; }
-const ncColsVis = () => { const o = ncColsOcultas(); return NC_COLS.filter(c => c.fixo || !o.includes(c.k)); };
+const ncColsDisp = () => NC_COLS.filter(c => !c.so || c.so());
+const ncColsVis = () => { const o = ncColsOcultas(); return ncColsDisp().filter(c => c.fixo || !o.includes(c.k)); };
 function ncColTog(k, on){
   let o = ncColsOcultas().filter(x => x !== k); if(!on) o.push(k);
   try{ localStorage.setItem('eleve_nc_cols_ocultas', JSON.stringify(o)); }catch(e){}
@@ -5084,17 +5158,17 @@ function ncColTog(k, on){
 }
 function ncColsPadrao(){ try{ localStorage.removeItem('eleve_nc_cols_ocultas'); }catch(e){} st.ncColsAberto = true; pgNC(); }
 function ncColsMenu(){
-  const o = ncColsOcultas(), oc = NC_COLS.filter(c => !c.fixo && o.includes(c.k)).length;
+  const o = ncColsOcultas(), oc = ncColsDisp().filter(c => !c.fixo && o.includes(c.k)).length;
   return `<div class="nc-cols ${st.ncColsAberto ? 'open' : ''}"><button class="btn sec" onclick="this.parentElement.classList.toggle('open');st.ncColsAberto=this.parentElement.classList.contains('open')">👁 Colunas${oc ? ` <span class="nc-cols-n">${oc} oculta(s)</span>` : ''}</button>
-    <div class="nc-cols-pop"><div class="nc-cols-t">Mostrar colunas</div>${NC_COLS.map(c => `<label class="${c.fixo ? 'fixo' : ''}"><input type="checkbox" ${c.fixo || !o.includes(c.k) ? 'checked' : ''} ${c.fixo ? 'disabled' : ''} onchange="ncColTog('${c.k}', this.checked)"> ${esc(c.t)}${c.fixo ? ' <span class="muted">(sempre)</span>' : ''}</label>`).join('')}
+    <div class="nc-cols-pop"><div class="nc-cols-t">Mostrar colunas</div>${ncColsDisp().map(c => `<label class="${c.fixo ? 'fixo' : ''}"><input type="checkbox" ${c.fixo || !o.includes(c.k) ? 'checked' : ''} ${c.fixo ? 'disabled' : ''} onchange="ncColTog('${c.k}', this.checked)"> ${esc(c.t)}${c.fixo ? ' <span class="muted">(sempre)</span>' : ''}</label>`).join('')}
       <button class="btn sec sm" style="width:100%;justify-content:center;margin-top:6px" onclick="ncColsPadrao()">Restaurar padrão</button></div></div>`;
 }
 function ncTabela(l){
   const cols = ncColsVis();
-  return `<div class="tbl-wrap nc-tbl"><table><colgroup>${cols.map(c => `<col${c.w ? ` style="width:${c.w}"` : ''}>`).join('')}<col style="width:118px"></colgroup>
+  return `<div class="tbl-wrap nc-tbl"><table><colgroup>${cols.map(c => `<col${c.w ? ` style="width:${c.w}"` : ''}>`).join('')}<col style="width:${db.nc25Ok ? 150 : 118}px"></colgroup>
   <thead><tr>${cols.map(c => `<th class="${c.num ? 'num' : ''}">${c.t}</th>`).join('')}<th></th></tr></thead><tbody>
   ${l.map(x => `<tr${ncGrav(x) ? ' class="nc-gv"' : ''}>${cols.map(c =>`<td class="${c.num ? 'num' : ''}">${c.td(x)}</td>`).join('')}
-    <td class="act"><button class="btn sec sm" title="${ncPodeEditar(x)?'Editar':'Ver'}" onclick="ncAbrir(${x.id})">${ncPodeEditar(x)?'✎':'👁'}</button>${!x.plano_id && ncPodeEditar(x) ? ` <button class="btn sec sm" title="Abrir plano de ação" onclick="ncNovoPlano(${x.id})">🎯</button>` : ''}${ncPodeEditar(x) ? ` <button class="btn danger sm" title="Excluir" onclick="ncExcluir(${x.id})">🗑</button>` : ''}</td></tr>`).join('')
+    <td class="act"><button class="btn sec sm" title="${ncPodeEditar(x)?'Editar':'Ver'}" onclick="ncAbrir(${x.id})">${ncPodeEditar(x)?'✎':'👁'}</button>${ncPodeConcluir(x) ? ` <button class="btn ok sm" title="Dar ciência e concluir (sem plano de ação)" onclick="ncConcluirAbrir(${x.id})">✔</button>` : ''}${!x.plano_id && ncPodeEditar(x) ? ` <button class="btn sec sm" title="Abrir plano de ação" onclick="ncNovoPlano(${x.id})">🎯</button>` : ''}${ncPodeEditar(x) ? ` <button class="btn danger sm" title="Excluir" onclick="ncExcluir(${x.id})">🗑</button>` : ''}</td></tr>`).join('')
     || `<tr><td colspan="${cols.length + 1}" class="empty">Nenhuma não conformidade lançada neste filtro.</td></tr>`}
   </tbody></table></div>`;
 }
@@ -5103,7 +5177,7 @@ function pgNC(){
   const f = st.nc, l = ncFiltradas(), n = s => l.filter(x => ncStatus(x) === s).length;
   const conc = l.filter(x => ncFim(x)), ltm = conc.length ? conc.reduce((a,x) => a + ncLead(x), 0) / conc.length : 0;
   const gv = l.filter(ncGrav), gvAb = gv.filter(x => !ncFim(x)).length;
-  $('content').innerHTML = ncAvisoSg() + ncAvisoGv() + `
+  $('content').innerHTML = ncAvisoSg() + ncAvisoGv() + ncAvisoCu() + (db.ncCuOk ? ncAviso25() : '') + `
   <div class="kpis">
     <div class="kpi dk"><div class="l">Não conformidades</div><div class="v">${fmtN(l.length)}</div><div class="s">no filtro atual</div></div>
     ${db.ncGrOk ? `<div class="kpi gv click ${f.grav==='1'?'sel':''}" onclick="st.nc.grav=st.nc.grav==='1'?'':'1';pgNC()" title="Clique para ver só as gravíssimas"><div class="l">🚨 Gravíssimas</div><div class="v">${fmtN(gv.length)}</div><div class="s">${gvAb} em aberto · ${pct(gv.length, l.length)}% do total</div></div>` : ''}
@@ -5136,8 +5210,13 @@ function ncAbrir(id, vol){
       <b>${x.ciente_em ? (x.ciente_contesta ? '⚠ Contestada por ' : '✔ Ciência de ') + esc(pessoaNome(x.colaborador_id)) + ' em ' + fmtDH(x.ciente_em) : '⏳ Aguardando a ciência de ' + esc(pessoaNome(x.colaborador_id))}</b>
       ${x.ciente_obs ? `<div class="small" style="margin-top:4px;white-space:pre-wrap">“${esc(x.ciente_obs)}”</div>` : ''}
       ${!x.ciente_em && x.colaborador_id === me ? `<div style="margin-top:8px"><button class="btn ok sm" onclick="ncAbrirCiencia(null, ${x.id})">✔ Dar ciência agora</button></div>` : ''}</div>` : '';
-  abrirModal(x ? `Não conformidade #${x.id}${ncGrav(x) ? ' · 🚨 GRAVÍSSIMA' : ''}` : 'Lançar não conformidade · Vendas', `<div class="form">
-    ${ciBox}
+  const coBox = x && ncConcSemPlano(x) ? `<div class="full nc-ci-box ok"><b>✔ Concluída sem plano de ação em ${fmtDH(x.concluida_em)} por ${esc(pessoaNome(x.concluida_por))}</b>
+      ${x.conclusao_obs ? `<div class="small" style="margin-top:4px;white-space:pre-wrap">“${esc(x.conclusao_obs)}”</div>` : ''}
+      ${ed ? `<div style="margin-top:8px"><button class="btn sec sm" onclick="ncReabrir(${x.id})">↺ Reabrir</button></div>` : ''}</div>`
+    : x && ncPodeConcluir(x) ? `<div class="full nc-co-box ${ncStatus(x) === 'Atrasada' ? 'late' : ''}"><div><b>${ncStatus(x) === 'Atrasada' ? '⏰ Atrasada e sem plano de ação' : 'Sem plano de ação'}</b><div class="small">Se ela já foi tratada, dê ciência e conclua sem abrir um plano.</div></div>
+      <button class="btn ok sm" onclick="ncConcluirAbrir(${x.id}, undefined, st.ncVol ? 1 : 0)">✔ Dar ciência e concluir</button></div>` : '';
+  abrirModal(x ? `Não conformidade #${x.id}${ncGrav(x) ? ' · 🚨 GRAVÍSSIMA' : ''}` : 'Lançar não conformidade', `<div class="form">
+    ${ciBox}${coBox}
     <div><label>Data *</label><input type="date" id="ncData" value="${x ? x.data : hoje()}" ${dis} onchange="ncLeadLive()"></div>
     <div><label>Colaborador * <span style="font-weight:400">— quem foi evidenciado</span></label><select id="ncColab" ${dis}><option value="">Selecione…</option>${ncPessoasOpts(x ? x.colaborador_id : '')}</select></div>
     <div class="full"><label>Não conformidade * <span style="font-weight:400">— escolha da lista ou digite uma nova (ela é cadastrada ao salvar)</span></label>
@@ -5151,6 +5230,15 @@ function ncAbrir(id, vol){
     <div><label>Nível de impacto para a empresa</label><select id="ncImpN" ${dis}><option value="">Selecione…</option>${NC_IMP.map(v => `<option ${x && x.impacto_nivel===v?'selected':''}>${v}</option>`).join('')}</select></div>
     <div><label>Urgência do tratamento *</label><select id="ncUrg" ${dis}>${NC_URG.map(v => `<option ${(x ? x.urgencia : 'Média')===v?'selected':''}>${v}</option>`).join('')}</select></div>
     <div class="full"><label>Impacto que essa não conformidade tem para a empresa</label><textarea id="ncImp" ${dis} placeholder="Ex.: retrabalho na produção, devolução, custo de frete, insatisfação do cliente">${x ? esc(x.impacto||'') : ''}</textarea></div>
+    ${db.ncCuOk ? `<div><label>Custo da não conformidade (R$)</label><input type="number" min="0" step="0.01" id="ncCusto" value="${x && x.custo != null ? x.custo : ''}" placeholder="0,00" ${dis} oninput="ncPrejLive()">
+      <div class="small muted">Quanto essa falha custou ou poderia custar para a empresa</div></div>
+    <div><label>Houve prejuízo?</label><select id="ncPrej" ${dis} onchange="ncPrejLive(true)">${(() => { const v = !x || x.houve_prejuizo == null ? '' : x.houve_prejuizo === false ? '0' : ncParcial(x) ? 'P' : 'T';
+        return `<option value="">Não informado</option><option value="0" ${v==='0'?'selected':''}>Não — o prejuízo foi evitado</option>` + (db.nc25Ok
+          ? `<option value="T" ${v==='T'?'selected':''}>Sim — prejuízo total (o valor todo)</option><option value="P" ${v==='P'?'selected':''}>Sim — prejuízo parcial (parte do valor)</option>`
+          : `<option value="T" ${v==='T'?'selected':''}>Sim — o prejuízo aconteceu</option>`); })()}</select>
+      <div class="small muted" id="ncPrejObs"></div></div>
+    ${db.nc25Ok ? `<div class="full nc-prejv" id="ncPrejVBox" style="display:none"><label id="ncPrejVLb">Valor do prejuízo (R$)</label>
+      <div class="nc-prejv-r"><input type="number" min="0" step="0.01" id="ncPrejV" value="${x && x.prejuizo_valor != null ? x.prejuizo_valor : ''}" placeholder="0,00" ${dis} oninput="ncPrejLive()"><span class="small" id="ncPrejVObs"></span></div></div>` : ''}` : ''}
     <div><label>Previsão de término</label><input type="date" id="ncPrev" value="${x && x.previsao ? x.previsao : ''}" ${dis}></div>
     <div><label>Lead time (automático)</label><input id="ncLead" disabled value="${x ? ncLead(x) + ' dia(s)' : '0 dia(s)'}"><div class="small muted" id="ncLeadObs">${x && ncFim(x) ? 'até a conclusão do plano de ação' : 'contando até hoje (até concluir o plano de ação)'}</div></div>
     <div class="full"><label>Plano de ação vinculado</label>
@@ -5161,6 +5249,29 @@ function ncAbrir(id, vol){
     ${!x && db.ncCiOk ? '<div class="full small muted">📌 Ao salvar, o colaborador recebe uma tela para dar ciência desta não conformidade (se for outra pessoa).</div>' : ''}
   </div>`,
     `${st.ncVol ? `<button class="btn sec" onclick="ncVoltarDrill()">‹ Voltar à lista</button>` : ''}<button class="btn sec" onclick="fecharModal()">${ed?'Cancelar':'Fechar'}</button>${ed ? `<button class="btn" id="ncOk" onclick="ncSalvar(${id||'null'})">Salvar</button>` : ''}`, true);
+  if($('ncPrejObs')) ncPrejLive();
+}
+/* Explica no formulário como o custo entra no gráfico de valor */
+function ncPrejLive(mudouTipo){
+  const o = $('ncPrejObs'); if(!o) return; const v = Number($('ncCusto').value) || 0, p = $('ncPrej').value;
+  $('ncPrej').classList.toggle('nc-prej-req', v > 0 && p === '');
+  /* Valor do prejuízo: total = preenchido sozinho com o custo · parcial = a pessoa digita */
+  const bx = $('ncPrejVBox'), iv = $('ncPrejV'); let real = p === 'T' ? v : 0;
+  if(bx){
+    bx.style.display = p === 'T' || p === 'P' ? '' : 'none';
+    if(p === 'T'){ iv.value = v ? v : ''; iv.readOnly = true; $('ncPrejVLb').textContent = 'Valor do prejuízo (R$) — total, igual ao custo';
+      $('ncPrejVObs').innerHTML = v ? '<span class="muted">preenchido automaticamente com o custo da não conformidade</span>' : '<b style="color:var(--warn)">informe o custo acima</b>'; }
+    else if(p === 'P'){ if(mudouTipo && iv.readOnly) iv.value = ''; iv.readOnly = false; $('ncPrejVLb').textContent = 'Valor do prejuízo parcial (R$) *';
+      const pv = Number(iv.value) || 0; real = pv;
+      $('ncPrejVObs').innerHTML = !v ? '<b style="color:var(--warn)">informe o custo acima</b>' : !pv ? `<span class="muted">quanto do custo de ${fmtBRL(v)} virou prejuízo de fato</span>`
+        : pv > v ? '<b style="color:var(--bad)">maior que o custo da não conformidade</b>' : `<span class="muted">${pct(pv, v)}% do custo · evitado </span><b style="color:var(--ok)">${fmtBRL(v - pv)}</b>`;
+      if(mudouTipo) setTimeout(() => iv.focus(), 30); }
+    iv.classList.toggle('nc-prej-req', p === 'P' && (!(Number(iv.value) > 0) || Number(iv.value) > v));
+  }
+  o.innerHTML = !v ? (p === 'T' || p === 'P' ? 'Informe o custo para o valor entrar no gráfico.' : '')
+    : p === 'T' ? `<b style="color:var(--bad)">${fmtBRL(v)}</b> entra como prejuízo real e potencial`
+    : p === 'P' ? `<b style="color:var(--bad)">${fmtBRL(real)}</b> real de <b>${fmtBRL(v)}</b> potencial`
+    : p === '0' ? `<b style="color:var(--ok)">${fmtBRL(v)}</b> entra só como prejuízo potencial (evitado)` : '<b style="color:var(--warn)">Informe se houve prejuízo</b>';
 }
 /* Ao escolher uma não conformidade já cadastrada, puxa o subgrupo dela */
 function ncTipoChange(){
@@ -5189,6 +5300,16 @@ async function ncSalvar(id, abrirPlano){
   const o = { data:$('ncData').value, colaborador_id:$('ncColab').value || null, descricao:$('ncDesc').value.trim(), impacto_nivel:$('ncImpN').value || null,
     impacto:$('ncImp').value.trim() || null, urgencia:$('ncUrg').value, previsao:$('ncPrev').value || null, plano_id:Number($('ncPlano').value) || null };
   if(db.ncGrOk && $('ncGv')) o.gravissima = $('ncGv').checked;
+  if(db.ncCuOk && $('ncCusto')){ const v = $('ncCusto').value, pj = $('ncPrej').value; o.custo = v === '' ? null : Math.round(Number(v) * 100) / 100; o.houve_prejuizo = pj === '' ? null : pj !== '0';
+    if(o.custo != null && (!isFinite(o.custo) || o.custo < 0)) return toast('Informe um custo válido (zero ou maior).', 'err');
+    if(o.custo > 0 && o.houve_prejuizo === null){ $('ncPrej').focus(); ncPrejLive(); return toast('Informe se houve prejuízo (Não, total ou parcial).', 'err'); }
+    if(db.nc25Ok){
+      if(pj === 'P'){ const pv = Math.round(Number($('ncPrejV').value) * 100) / 100;
+        if(!(o.custo > 0)){ $('ncCusto').focus(); return toast('Para prejuízo parcial, informe primeiro o custo da não conformidade.', 'err'); }
+        if(!(pv > 0)){ $('ncPrejV').focus(); return toast('Informe o valor do prejuízo parcial.', 'err'); }
+        if(pv > o.custo){ $('ncPrejV').focus(); return toast(`O prejuízo parcial (${fmtBRL(pv)}) não pode ser maior que o custo (${fmtBRL(o.custo)}).`, 'err'); }
+        o.prejuizo_valor = pv; }
+      else o.prejuizo_valor = pj === 'T' ? o.custo : null; } }
   if(!o.data) return toast('Informe a data.', 'err');
   if(!o.colaborador_id) return toast('Selecione o colaborador.', 'err');
   if(!nomeT) return toast('Informe a não conformidade (escolha ou digite).', 'err');
@@ -5212,7 +5333,7 @@ async function ncSalvar(id, abrirPlano){
 function ncNovoPlano(id){
   const n = db.ncs.find(y => y.id === id); if(!n) return;
   abrirPA(null, { nc:n.id, oque:'Tratar não conformidade #' + n.id + ': ' + ncTipoNome(n.tipo_id) + (n.descricao ? ' — ' + n.descricao : ''),
-    porque:[n.impacto_nivel ? 'Impacto ' + n.impacto_nivel : '', n.impacto || ''].filter(Boolean).join(': ') || null, onde:'Vendas', fim:n.previsao, quem:n.colaborador_id });
+    porque:[n.impacto_nivel ? 'Impacto ' + n.impacto_nivel : '', n.impacto || ''].filter(Boolean).join(': ') || null, onde:null, fim:n.previsao, quem:n.colaborador_id });
 }
 async function ncVincularPlano(ncId, planoId){
   try{ const r = await api.upd('nao_conformidades', ncId, { plano_id:planoId }); Object.assign(db.ncs.find(n => n.id === ncId) || {}, r); toast(`Plano de ação #${planoId} vinculado à não conformidade #${ncId}.`, 'ok'); }
@@ -5280,7 +5401,7 @@ async function ncTipoExcluir(id){
 
 /* ---------- Subgrupos: painel suspenso (abre por cima de qualquer tela, inclusive dos formulários) ---------- */
 const NC_SG_CORES = ['#127DCB','#EA580C','#7C3AED','#16A34A','#DC2626','#0891B2','#CA8A04','#DB2777','#475569'];
-function ncSgPainel(alvo, editId){
+function ncSgPainel(alvo, editId, delId){
   if(alvo !== undefined) st.ncSgAlvo = alvo || null;
   let el = $('ncPop');
   if(!el){ el = document.createElement('div'); el.id = 'ncPop'; document.body.appendChild(el);
@@ -5288,24 +5409,24 @@ function ncSgPainel(alvo, editId){
     document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('ncPop') && $('ncPop').classList.contains('show')) ncSgFechar(); }); }
   const sgs = db.ncSgs||[], g = editId ? sgs.find(s => s.id === editId) : null, cor = g ? g.cor || NC_SG_CORES[0] : NC_SG_CORES[sgs.length % NC_SG_CORES.length];
   const nT = id => (db.ncTipos||[]).filter(t => t.subgrupo_id === id).length, nL = id => (db.ncs||[]).filter(n => ncSgIdDe(n) === id).length;
-  st.ncSgEd = editId || null;
+  st.ncSgEd = editId || null; st.ncSgDel = delId || null;
   el.innerHTML = `<div class="ncp-box">
     <div class="ncp-head"><div><div class="ncp-tt">🗂 Subgrupos de não conformidade</div><div class="ncp-sb">Agrupe as não conformidades por área ou processo · ${sgs.length} cadastrado(s)</div></div><button class="x" onclick="ncSgFechar()" title="Fechar (Esc)">×</button></div>
     <div class="ncp-body">
-      <div class="ncp-list">${sgs.map(s => `<div class="ncp-it ${st.ncSgEd===s.id?'on':''} ${s.ativo?'':'off'}" style="--sg:${esc(s.cor||'#9CA3AF')}">
+      <div class="ncp-list">${sgs.map(s => `<div class="ncp-it ${st.ncSgEd===s.id?'on':''} ${st.ncSgDel===s.id?'del':''} ${s.ativo?'':'off'}" style="--sg:${esc(s.cor||'#9CA3AF')}">
           <i class="ncp-dot"></i>
           <div class="ncp-it-b" onclick="ncSgPainel(undefined, ${s.id})"><b>${esc(s.nome)}</b>${s.ativo ? '' : ' <span class="tag">Inativo</span>'}<div class="small muted">${esc(s.descricao||'')}</div>
             <div class="ncp-mt"><span>${nT(s.id)} tipo(s)</span><span>${nL(s.id)} lançamento(s)</span></div></div>
           <div class="ncp-act"><button class="btn sec sm" title="Editar" onclick="ncSgPainel(undefined, ${s.id})">✎</button>${isAdmin() ? `<button class="btn danger sm" title="Excluir" onclick="ncSgExcluir(${s.id})">🗑</button>` : ''}${st.ncSgAlvo && s.ativo ? `<button class="btn ok sm" title="Usar este subgrupo" onclick="ncSgUsar(${s.id})">Usar</button>` : ''}</div></div>`).join('')
         || '<div class="empty" style="padding:30px 10px">Nenhum subgrupo ainda.<br>Cadastre o primeiro ao lado →</div>'}</div>
-      <div class="ncp-form">
+      ${st.ncSgDel ? ncSgMigHtml(st.ncSgDel) : `<div class="ncp-form">
         <div class="ncp-ft">${g ? '✎ Editar subgrupo' : '＋ Novo subgrupo'}</div>
         <label>Nome *</label><input id="sgNome" value="${esc(g ? g.nome : '')}" placeholder="Ex.: Cadastro Sistema Bling" onkeydown="if(event.key==='Enter')ncSgSalvar()">
         <label>Descrição</label><textarea id="sgDesc" rows="3" placeholder="Ex.: cadastro de cliente, produto ou pedido no Bling">${esc(g ? g.descricao || '' : '')}</textarea>
         <label>Cor no gráfico</label><div class="ncp-cores">${NC_SG_CORES.map(c => `<button type="button" class="${c===cor?'on':''}" style="background:${c}" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on');$('sgCor').value='${c}'"></button>`).join('')}<input type="color" id="sgCor" value="${esc(cor)}" title="Outra cor"></div>
         <label class="ncp-ck"><input type="checkbox" id="sgAtivo" ${!g || g.ativo ? 'checked' : ''}> Ativo (aparece no lançamento)</label>
         <div class="ncp-btns">${g ? `<button class="btn sec" onclick="ncSgPainel(undefined, null)">Cancelar edição</button>` : ''}<button class="btn" id="sgOk" onclick="ncSgSalvar()">${g ? 'Salvar alterações' : (st.ncSgAlvo ? 'Cadastrar e usar' : 'Cadastrar subgrupo')}</button></div>
-      </div>
+      </div>`}
     </div></div>`;
   el.classList.add('show'); setTimeout(() => { const i = $('sgNome'); if(i) i.focus(); }, 30);
 }
@@ -5329,13 +5450,51 @@ async function ncSgSalvar(){
     if(!$('modal').classList.contains('show')) ncRefresh();
   }catch(e){ toast(e.message, 'err'); const b = $('sgOk'); if(b) b.disabled = false; }
 }
+/* Excluir subgrupo: as não conformidades dele precisam ser remanejadas para outro subgrupo antes */
 async function ncSgExcluir(id){
   const g = (db.ncSgs||[]).find(s => s.id === id); if(!g) return;
   const n = (db.ncTipos||[]).filter(t => t.subgrupo_id === id).length;
-  if(!confirm(`Excluir o subgrupo "${g.nome}"?${n ? `\n${n} não conformidade(s) ficarão "Sem subgrupo".` : ''}`)) return;
-  try{ await api.del('nc_subgrupos', id); db.ncSgs = db.ncSgs.filter(s => s.id !== id); (db.ncTipos||[]).forEach(t => { if(t.subgrupo_id === id) t.subgrupo_id = null; });
+  if(n) return ncSgPainel(undefined, null, id);
+  if(!confirm(`Excluir o subgrupo "${g.nome}"?\n\nEle não tem nenhuma não conformidade.`)) return;
+  try{ await api.del('nc_subgrupos', id); db.ncSgs = db.ncSgs.filter(s => s.id !== id);
     toast('Subgrupo excluído.', 'ok'); ncSgAtualizarAlvo(); ncSgPainel(undefined, null); if(!$('modal').classList.contains('show')) ncRefresh(); }
   catch(e){ toast(e.message, 'err'); }
+}
+function ncSgMigHtml(id){
+  const g = ncSg(id); if(!g) return '';
+  const tp = (db.ncTipos||[]).filter(t => t.subgrupo_id === id), nL = tp.reduce((a,t) => a + (db.ncs||[]).filter(n => n.tipo_id === t.id).length, 0);
+  const outros = (db.ncSgs||[]).filter(s => s.id !== id);
+  return `<div class="ncp-form">
+    <div class="ncp-ft">🗑 Excluir subgrupo</div>
+    <div class="nc-mig-aviso"><b>${esc(g.nome)}</b><div>Este subgrupo tem <b>${tp.length} não conformidade(s)</b> (${nL} lançamento(s)). Para excluir, escolha para qual subgrupo elas vão. A exclusão só acontece depois que todas forem remanejadas.</div></div>
+    ${outros.length ? `<label>Remanejar as ${tp.length} não conformidade(s) para *</label>
+    <select id="sgMig" onchange="ncSgMigChange()"><option value="">Selecione o subgrupo de destino…</option>${outros.map(s => `<option value="${s.id}">${esc(s.nome)}${s.ativo ? '' : ' (inativo)'}</option>`).join('')}</select>`
+    : '<div class="small" style="color:var(--bad);margin-top:10px">Não há outro subgrupo para receber as não conformidades. Cadastre um novo subgrupo antes de excluir este.</div>'}
+    <label>Não conformidades que serão remanejadas</label>
+    <div class="nc-mig-l">${tp.map(t => `<div><b>${esc(t.nome)}</b> <span class="muted">· ${(db.ncs||[]).filter(n => n.tipo_id === t.id).length} lanç.</span></div>`).join('')}</div>
+    <div class="ncp-btns"><button class="btn sec" onclick="ncSgPainel(undefined, null)">Cancelar</button><button class="btn danger" id="sgMigOk" disabled onclick="ncSgMigrarExcluir(${id})">Remanejar e excluir</button></div>
+  </div>`;
+}
+function ncSgMigChange(){
+  const d = ncSg(Number($('sgMig').value)), b = $('sgMigOk'); b.disabled = !d;
+  b.textContent = d ? `Remanejar para "${pdfCorta(d.nome, 30)}" e excluir` : 'Remanejar e excluir';
+}
+async function ncSgMigrarExcluir(id){
+  const g = ncSg(id), d = ncSg(Number($('sgMig').value)); if(!g || !d) return toast('Escolha o subgrupo de destino.', 'err');
+  const b = $('sgMigOk'); b.disabled = true; b.textContent = 'Remanejando…';
+  try{
+    /* 1. remaneja todas as não conformidades do subgrupo (no banco inteiro) */
+    const r = (await sbFetch(`/rest/v1/nc_tipos?subgrupo_id=eq.${id}`, { method:'PATCH', body:{ subgrupo_id:d.id }, headers:{ Prefer:'return=representation' } })) || [];
+    r.forEach(t => { const x = db.ncTipos.find(y => y.id === t.id); if(x) Object.assign(x, t); });
+    /* 2. confere se sobrou alguma antes de excluir */
+    const resto = (await sbFetch(`/rest/v1/nc_tipos?subgrupo_id=eq.${id}&select=id,nome`)) || [];
+    if(resto.length){ ncSgPainel(undefined, null, id); ncRefresh();
+      return toast(`${r.length} remanejada(s), mas ${resto.length} não puderam ser remanejadas (${resto.slice(0,4).map(t => t.nome).join(', ')}). O subgrupo "${g.nome}" não foi excluído.`, 'err'); }
+    /* 3. exclui o subgrupo */
+    await api.del('nc_subgrupos', id); db.ncSgs = db.ncSgs.filter(s => s.id !== id);
+    toast(`${r.length} não conformidade(s) remanejada(s) para "${d.nome}" e o subgrupo "${g.nome}" foi excluído.`, 'ok');
+    ncSgAtualizarAlvo(); ncSgPainel(undefined, null); if(!$('modal').classList.contains('show')) ncRefresh();
+  }catch(e){ toast(e.message, 'err'); ncSgPainel(undefined, null, id); ncRefresh(); }
 }
 
 /* ---------- Ciência do colaborador evidenciado ---------- */
@@ -5382,11 +5541,59 @@ async function ncDarCiencia(){
     st.ncCi = null; ncRefresh(); ncAbrirCiencia();
   }catch(e){ toast(e.message, 'err'); const b = $('nciOk'); if(b) b.disabled = false; }
 }
+/* ---------- Concluir sem plano de ação (com ciência) ----------
+   id informado → conclui aquela NC · id null → fila das atrasadas sem plano do colaborador logado (abre sozinha) */
+function ncConcluirAbrir(id, depois, vol){
+  if(depois !== undefined) st.ncCoDepois = depois;
+  const seguir = () => { const f = st.ncCoDepois; st.ncCoDepois = null; if(f) setTimeout(f, 50); };
+  const fila = id ? null : ncPendConc(); if(fila) fila.forEach(x => st.ncCoVisto.add(x.id));
+  if(fila && !fila.length){ st.ncCo = null; fecharModal(true); seguir(); return; }
+  st.ncCoFila = !id; st.ncCoVol = vol ? st.ncDrillAtual : (id && st.ncCoVol && st.ncCo === id ? st.ncCoVol : null);
+  const x = id ? (db.ncs||[]).find(n => n.id === id) : (fila.find(y => y.id === st.ncCo) || fila[0]); if(!x) return;
+  if(!ncPodeConcluir(x)) return toast(x.plano_id ? 'Esta não conformidade tem plano de ação: ela é concluída quando o plano for concluído.' : 'Esta não conformidade já está concluída.', 'err');
+  st.ncCo = x.id;
+  const sou = x.colaborador_id === db.me.id, atr = ncStatus(x) === 'Atrasada', pos = fila ? fila.indexOf(x) + 1 : 0, sg = ncSgIdDe(x);
+  abrirModal(fila ? `⏰ Não conformidade atrasada — dê ciência para concluir${fila.length > 1 ? ` · ${pos} de ${fila.length}` : ''}` : `✔ Concluir não conformidade #${x.id}`, `
+    <div class="nc-ci">
+      <div class="nc-ci-top"><div class="nc-ci-ic" style="background:${atr ? '#DC2626' : 'var(--ok)'}">${atr ? '⏰' : '✔'}</div><div><div class="nc-ci-tt">${esc(ncTipoNome(x.tipo_id))}</div>
+        <div class="nc-ci-sb">${ncGrav(x) ? ncGvTag() + ' ' : ''}${sg ? ncSgTag(sg) + ' ' : ''}#${x.id} · ${fmtD(x.data)} · ${esc(pessoaNome(x.colaborador_id))} · registrada por <b>${esc(pessoaNome(x.criado_por))}</b></div></div></div>
+      ${atr ? `<div class="nc-co-box late" style="margin:0"><div><b>Atrasada desde ${fmtD(x.previsao)}</b><div class="small">A previsão de término passou e ela não tem plano de ação. ${sou ? 'Dê ciência para concluir.' : ''}</div></div></div>` : ''}
+      <div class="nc-ci-grid"><div><span>Urgência</span>${ncTag(x.urgencia, NC_URG_CLS)}</div><div><span>Previsão de término</span><b>${x.previsao ? fmtD(x.previsao) : '—'}</b></div><div><span>Lead time</span><b>${ncLead(x)} dia(s)</b></div></div>
+      <div class="nc-ci-sec"><span>O que aconteceu</span><div>${esc(x.descricao || '')}</div></div>
+      <div class="nc-ci-sec"><span>O que foi feito <em>(opcional)</em></span><textarea id="ncoObs" rows="3" placeholder="Ex.: conferido com o cliente e corrigido no pedido"></textarea></div>
+      <label class="nc-ci-ck"><input type="checkbox" id="ncoCk" onchange="$('ncoOk').disabled=!this.checked"> ${sou ? 'Estou ciente desta não conformidade e confirmo que ela foi tratada' : 'Confirmo que esta não conformidade foi tratada e pode ser concluída'}</label>
+      <div class="small muted">Ela fica como <b>Concluída</b> sem plano de ação, com a data de hoje, e o lead time para de contar.${sou && x.exige_ciencia && !x.ciente_em ? ' Isso também registra a sua ciência.' : ''}</div>
+    </div>`,
+    `${st.ncCoVol ? `<button class="btn sec" onclick="ncCoVoltar()">‹ Voltar à lista</button>` : ''}<button class="btn sec" onclick="fecharModal()">${fila ? 'Ver depois' : 'Cancelar'}</button><button class="btn ok" id="ncoOk" disabled onclick="ncConcluir()">✔ Dar ciência e concluir</button>`, true,
+    () => { st.ncCo = null; if(st.ncCoFila) seguir(); });
+}
+function ncCoVoltar(){ const d = st.ncCoVol; st.ncCoVol = null; st.ncCoFila = false; if(d) ncDrill(d.titulo, d.ids); else fecharModal(); }
+async function ncConcluir(){
+  const id = st.ncCo; if(!id) return; if(!$('ncoCk').checked) return toast('Marque a confirmação para concluir.', 'err');
+  const obs = $('ncoObs').value.trim(), b = $('ncoOk'); b.disabled = true; b.textContent = 'Concluindo…';
+  try{
+    const res = await sbFetch('/rest/v1/rpc/nc_concluir', { method:'POST', body:{ p_id:id, p_obs:obs || null, p_reabrir:false } });
+    const r = Array.isArray(res) ? res[0] : res; if(!r || !r.concluida_em) throw new Error(`A conclusão NÃO foi gravada na não conformidade #${id}. Avise o administrador (função nc_concluir no Supabase).`);
+    const k = db.ncs.findIndex(n => n.id === id); if(k >= 0) db.ncs[k] = { ...db.ncs[k], ...r }; else db.ncs.push(r);
+    toast(`Não conformidade #${id} concluída.`, 'ok');
+    const fila = st.ncCoFila, vol = st.ncCoVol; st.ncCo = null; st.ncCoVol = null; ncRefresh();
+    if(fila) ncConcluirAbrir(null); else { st.ncCoFila = false; fecharModal(true); if(vol) ncDrill(vol.titulo, vol.ids); }
+  }catch(e){ toast(e.message, 'err'); const bb = $('ncoOk'); if(bb){ bb.disabled = false; bb.textContent = '✔ Dar ciência e concluir'; } }
+}
+async function ncReabrir(id){
+  const x = (db.ncs||[]).find(n => n.id === id); if(!x || !confirm(`Reabrir a não conformidade #${id}?\nEla volta a ficar em aberto e o lead time volta a contar.`)) return;
+  try{
+    const res = await sbFetch('/rest/v1/rpc/nc_concluir', { method:'POST', body:{ p_id:id, p_obs:null, p_reabrir:true } });
+    const r = Array.isArray(res) ? res[0] : res; Object.assign(x, r || { concluida_em:null, concluida_por:null, conclusao_obs:null });
+    toast(`Não conformidade #${id} reaberta.`, 'ok'); ncRefresh(); ncAbrir(id, st.ncVol ? 1 : 0);
+  }catch(e){ toast(e.message, 'err'); }
+}
 async function ncChecar(){
   if(!S || !db.me || !db.ncCiOk || $('app').classList.contains('hidden')) return;
   await ncSyncPend();
   if($('modal').classList.contains('show') || ($('ncPop') && $('ncPop').classList.contains('show'))) return;
   if(ncPend().some(x => !st.ncVisto.has(x.id))) ncAbrirCiencia(null);
+  else if(ncPendConc().some(x => !st.ncCoVisto.has(x.id))) ncConcluirAbrir(null, null);
 }
 setInterval(ncChecar, 45000);
 document.addEventListener('mousedown', e => { const m = document.querySelector('.nc-cols.open'); if(m && !m.contains(e.target)){ m.classList.remove('open'); st.ncColsAberto = false; } });
@@ -5416,7 +5623,9 @@ function pdfNCDash(){
   gerarPDF({ titulo:'Dashboard da Qualidade', arquivo:`dashboard_qualidade_${f.ano}${f.mes ? '_' + f.mes : ''}.pdf`, paisagem:true,
     subtitulo:'Período: ' + perTxt + (f.colab ? '  -  Colaborador: ' + pessoaNome(f.colab) : '') + '  -  Lead time = da data da NC até a conclusão do plano de ação',
     kpis:[ ['Não conformidades', fmtN(l.length), pct(comPlano, l.length) + '% com plano de ação'], ...(db.ncGrOk ? [['Gravíssimas', fmtN(l.filter(ncGrav).length), pct(l.filter(ncGrav).length, l.length) + '% do total · ' + l.filter(x => ncGrav(x) && !ncFim(x)).length + ' em aberto']] : []), ['Abertas', fmtN(cnt('Aberta')), 'sem plano'], ['Em tratamento', fmtN(cnt('Em tratamento'))],
-      ['Atrasadas', fmtN(cnt('Atrasada')), 'passou da previsão'], ['Concluídas', fmtN(cnt('Concluída')), pct(cnt('Concluída'), l.length) + '% resolvidas · lead time ' + (conc.length ? fmtDec(ltm) + ' d' : '-')], ...(db.ncCiOk ? [['Aguardando ciência', fmtN(ci.pend), ci.cont + ' contestada(s)']] : []) ],
+      ['Atrasadas', fmtN(cnt('Atrasada')), 'passou da previsão'], ['Concluídas', fmtN(cnt('Concluída')), pct(cnt('Concluída'), l.length) + '% resolvidas · lead time ' + (conc.length ? fmtDec(ltm) + ' d' : '-')], ...(db.ncCiOk ? [['Aguardando ciência', fmtN(ci.pend), ci.cont + ' contestada(s)']] : []),
+      ...(db.ncCuOk ? (() => { const pot = l.reduce((a,x) => a + ncCusto(x), 0), real = l.reduce((a,x) => a + ncCustoReal(x), 0);
+        return [['Prejuízo potencial', fmtBRL(pot), 'o que poderia acontecer'], ['Prejuízo real', fmtBRL(real), pct(real, pot) + '% do potencial']]; })() : []) ],
     resumo:'Pareto por ' + modo.toLowerCase() + ' - ' + perTxt,
     colunas:['#', modo, 'Ocorrências', '% do total', '% acumulado', 'Classe'],
     linhas: par.map((p,i) => [i+1, p.nm, p.n, pct(p.n, l.length) + '%', p.ac + '%', p.cls + (p.cls === 'A' ? ' (prioridade)' : '')]),
@@ -5428,7 +5637,8 @@ function pdfNCDash(){
       { titulo:'Prioridades em aberto (gravíssimas, urgentes, altas ou atrasadas)', cor:[185,28,28], fonte:7.5, colunas:['ID','Data','Colaborador','Não conformidade','Descrição','Urgência','Status','Previsão','Lead time'],
         linhas: crit.map(x => ['#' + x.id, fmtD(x.data), pessoaNome(x.colaborador_id), (ncGrav(x) ? '[GRAVISSIMA] ' : '') + (db.ncSgOk && ncSgIdDe(x) ? ncSgNome(ncSgIdDe(x)) + ' / ' : '') + ncTipoNome(x.tipo_id), pdfCorta(pdfTxt(x.descricao||''), 160), x.urgencia||'', ncStatus(x), x.previsao ? fmtD(x.previsao) : '-', ncLead(x) + ' d']),
         estilos:{ 0:{cellWidth:12}, 1:{cellWidth:18}, 2:{cellWidth:32}, 3:{cellWidth:48}, 5:{cellWidth:17}, 6:{cellWidth:22}, 7:{cellWidth:18}, 8:{cellWidth:16, halign:'right'} } } ],
-    graficos:[ ...(db.ncGrOk ? [{ titulo:'Não conformidades GRAVÍSSIMAS por mês - Janeiro a Dezembro de ' + f.ano, canvas:'chNC7', largo:true }] : []),
+    graficos:[ ...(db.ncCuOk ? [{ titulo:'Valor das não conformidades por mês (' + ({ pot:'prejuízo potencial', real:'prejuízo real' }[st.ncd.cu] || 'potencial x real') + ') - Janeiro a Dezembro de ' + f.ano, canvas:'chNC8', largo:true }] : []),
+      ...(db.ncGrOk ? [{ titulo:'Não conformidades GRAVÍSSIMAS por mês - Janeiro a Dezembro de ' + f.ano, canvas:'chNC7', largo:true }] : []),
       { titulo:'Pareto por ' + modo.toLowerCase() + ' - ' + perTxt, canvas:'chNC2', largo:true }, { titulo:'Não conformidades por mês - ' + f.ano, canvas:'chNC1' },
       { titulo:'Por colaborador - ' + perTxt, canvas:'chNC3' }, { titulo:'Urgência do tratamento', canvas:'chNC4' }, { titulo:'Impacto para a empresa', canvas:'chNC5' },
       { titulo:'Lead time médio mês a mês - ' + f.ano, canvas:'chNC6' } ] });
@@ -5446,6 +5656,7 @@ function ncDrill(titulo, ids, sub){
     .sort((a,b) => ncGrav(b) - ncGrav(a) || (ncStatus(b)==='Atrasada') - (ncStatus(a)==='Atrasada') || NC_URG.indexOf(b.urgencia) - NC_URG.indexOf(a.urgencia) || b.data.localeCompare(a.data));
   const c = s => todos.filter(x => ncStatus(x) === s).length, gvN = todos.filter(ncGrav).length, ciP = todos.filter(x => ncCiTag(x) && !x.ciente_em).length;
   const conc = todos.filter(x => ncFim(x)), ltm = conc.length ? conc.reduce((a,x) => a + ncLead(x), 0) / conc.length : 0;
+  const cuPot = todos.reduce((a,x) => a + ncCusto(x), 0), cuReal = todos.reduce((a,x) => a + ncCustoReal(x), 0);
   /* composição: por tipo e por colaborador */
   const comp = (fn, nm) => { const m = {}; todos.forEach(x => { const k = fn(x); m[k] = (m[k]||0) + 1; }); return Object.entries(m).sort((a,b) => b[1] - a[1]).slice(0, 6).map(([k,v]) => ({ k, nm:nm(k), v })); };
   const cTipo = comp(x => x.tipo_id || 0, k => Number(k) ? ncTipoNome(Number(k)) : 'Sem tipo'), cCol = comp(x => x.colaborador_id, k => pessoaNome(k));
@@ -5458,6 +5669,7 @@ function ncDrill(titulo, ids, sub){
       ${db.ncGrOk && gvN ? kp('gv', '🚨 Gravíssimas', gvN, 'bad') : ''}
       ${db.ncCiOk ? kp('ci', 'Sem ciência', ciP, 'warn') : ''}
       <div class="ncd-k lt"><span>Lead time médio</span><b>${conc.length ? fmtDec(ltm) + ' d' : '—'}</b></div>
+      ${db.ncCuOk && cuPot ? `<div class="ncd-k lt" title="Potencial = soma do custo de todas · Real = só as que tiveram prejuízo"><span>💰 Potencial / real</span><b style="font-size:15px">${fmtBRLc(cuPot)} <span style="display:inline;color:var(--bad);font-size:15px;text-transform:none;letter-spacing:0">/ ${fmtBRLc(cuReal)}</span></b></div>` : ''}
     </div>
     ${todos.length > 1 ? `<div class="ncd-comps">${cTipo.length > 1 ? barras(cTipo, 'Por não conformidade') : ''}${cCol.length ? barras(cCol, 'Por colaborador') : ''}</div>` : ''}
     <div class="ncd-tool"><input id="ncdQ" value="${esc(d.sub.q)}" placeholder="🔎 Buscar por descrição, colaborador, nº…" oninput="st.ncDrillAtual.sub.q=this.value;clearTimeout(window._ncdq);window._ncdq=setTimeout(()=>{ncDrill(st.ncDrillAtual.titulo, st.ncDrillAtual.ids);const i=$('ncdQ');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)">
@@ -5468,11 +5680,12 @@ function ncDrill(titulo, ids, sub){
         <div class="ncd-b" onclick="ncAbrir(${x.id}, 1)">
           <div class="ncd-tt">${ncGrav(x) ? ncGvTag() + ' ' : ''}${db.ncSgOk && ncSgIdDe(x) ? ncSgTag(ncSgIdDe(x)) + ' ' : ''}<b>${esc(ncTipoNome(x.tipo_id))}</b></div>
           <div class="ncd-ds">${esc(pdfCorta(String(x.descricao||''), 180))}</div>
-          <div class="ncd-mt">${ncTag(s, NC_ST_CLS)} ${ncTag(x.urgencia, NC_URG_CLS)} ${ncCiTag(x)}<span>👤 <b>${esc(pessoaNome(x.colaborador_id))}</b></span>${x.previsao ? `<span>Prev. <b>${fmtD(x.previsao)}</b></span>` : ''}<span>Lead <b>${ncLead(x)} d</b></span>${p ? `<span>🎯 Plano <b>#${p.id}</b> · ${paPct(p)}%</span>` : x.plano_id ? `<span>🎯 Plano #${x.plano_id}</span>` : '<span class="ncd-semp">Sem plano de ação</span>'}</div>
+          <div class="ncd-mt">${ncTag(s, NC_ST_CLS)} ${ncTag(x.urgencia, NC_URG_CLS)} ${ncCiTag(x)}<span>👤 <b>${esc(pessoaNome(x.colaborador_id))}</b></span>${x.previsao ? `<span>Prev. <b>${fmtD(x.previsao)}</b></span>` : ''}<span>Lead <b>${ncLead(x)} d</b></span>${ncCusto(x) ? `<span>💰 <b>${fmtBRL(ncCusto(x))}</b></span>` : ''}${ncPrejTag(x)}${p ? `<span>🎯 Plano <b>#${p.id}</b> · ${paPct(p)}%</span>` : x.plano_id ? `<span>🎯 Plano #${x.plano_id}</span>` : ncConcSemPlano(x) ? `<span style="color:var(--ok);font-weight:700">✔ Concluída sem plano · ${fmtD(dataDeTs(x.concluida_em))}</span>` : '<span class="ncd-semp">Sem plano de ação</span>'}</div>
         </div>
         <div class="ncd-act">
           <button class="btn sec sm" title="${ed(x) ? 'Editar' : 'Ver'}" onclick="ncAbrir(${x.id}, 1)">${ed(x) ? '✎ Editar' : '👁 Ver'}</button>
-          ${!x.plano_id && ed(x) ? `<button class="btn sec sm" title="Abrir plano de ação" onclick="ncNovoPlano(${x.id})">🎯 Plano</button>` : ''}
+          ${ncPodeConcluir(x) ? `<button class="btn ok sm" title="Dar ciência e concluir sem plano de ação" onclick="ncConcluirAbrir(${x.id}, undefined, 1)">✔ Concluir</button>` : ''}
+          ${!x.plano_id && !ncFim(x) && ed(x) ? `<button class="btn sec sm" title="Abrir plano de ação" onclick="ncNovoPlano(${x.id})">🎯 Plano</button>` : ''}
           ${ed(x) ? `<button class="btn danger sm" title="Excluir" onclick="ncExcluir(${x.id}, 1)">🗑 Excluir</button>` : ''}
         </div></div>`; }).join('') || '<div class="card empty">Nenhuma não conformidade neste filtro.</div>'}</div>`,
     `<button class="btn sec" onclick="fecharModal()">Fechar</button><button class="btn" onclick="ncAbrir()">+ Lançar não conformidade</button>`, true);
@@ -5576,12 +5789,33 @@ function pgNCDash(){
       </div>
       <div class="chartbox" style="height:340px"><canvas id="chNC7"></canvas></div>
     </div></div>`;
-  $('content').innerHTML = ncAvisoGv() + `
+  /* 💰 Custo: Janeiro a Dezembro · potencial = custo de todas (o que poderia acontecer) · real = só as que tiveram prejuízo (o que aconteceu) */
+  const cuOn = !!db.ncCuOk, cuMd = ['pot','real','ambos'].includes(f.cu) ? f.cu : 'ambos', soma = (a, fn) => a.reduce((t,x) => t + fn(x), 0);
+  const cuAno = baseC.filter(x => x.data.slice(0,4) === ano && ncCusto(x) > 0); st.ncdCu = cuAno;
+  const cuMes = i => cuAno.filter(x => x.data.slice(5,7) === pad(i+1));
+  const cuPotM = MESES.map((_,i) => soma(cuMes(i), ncCusto)), cuRealM = MESES.map((_,i) => soma(cuMes(i), ncCustoReal));
+  const cuPot = soma(cuAno, ncCusto), cuReal = soma(cuAno, ncCustoReal), cuEvL = cuAno.filter(x => ncEvitado(x) > 0), cuEv = soma(cuAno, ncEvitado), cuParN = cuAno.filter(ncParcial).length;
+  const cuNi = cuAno.filter(x => x.houve_prejuizo == null), cuRealN = cuAno.filter(ncReal).length;
+  const cuRef = f.mes ? Number(f.mes) : (nM || 12), cuRefTxt = MESES[cuRef-1].slice(0,3) + '/' + ano;
+  st.ncdCuM = { pot:cuPotM, real:cuRealM };
+  const cuCard = !cuOn ? '' : `<div class="card nc-cu-card">
+    <h3 style="flex-wrap:wrap;gap:8px">💰 Valor das não conformidades · Janeiro a Dezembro de ${ano}
+      <span style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="small muted" style="font-weight:400">clique no mês para ver os lançamentos</span>
+      <span class="seg" title="Escolha o que o gráfico mostra"><button class="${cuMd==='pot'?'on':''}" onclick="st.ncd.cu='pot';pgNCDash()">Prejuízo potencial</button><button class="${cuMd==='real'?'on':''}" onclick="st.ncd.cu='real';pgNCDash()">Prejuízo real</button><button class="${cuMd==='ambos'?'on':''}" onclick="st.ncd.cu='ambos';pgNCDash()">Comparar</button></span></span></h3>
+    <div class="nc-cu-boxes">
+      <div class="nc-cu-big pot ${cuMd==='real'?'dim':''}" onclick="ncLista('💰 Prejuízo potencial · Ano ${ano}', st.ncdCu)" title="Ver as não conformidades com custo"><span>Prejuízo potencial · ${ano}</span><b>${fmtBRL(cuPot)}</b><small>o que poderia acontecer · ${cuAno.length} NC(s) com custo</small></div>
+      <div class="nc-cu-big real ${cuMd==='pot'?'dim':''}" onclick="ncLista('💰 Prejuízo real · Ano ${ano}', st.ncdCu.filter(ncReal))" title="Ver as não conformidades em que o prejuízo aconteceu"><span>Prejuízo real · ${ano}</span><b>${fmtBRL(cuReal)}</b><small>o que aconteceu · ${pct(cuReal, cuPot)}% do potencial · ${cuRealN} NC(s)${cuParN ? ` (${cuParN} parcial)` : ''}</small></div>
+      <div class="nc-cu-mini click" onclick="ncLista('💰 Prejuízo evitado · Ano ${ano}', st.ncdCu.filter(x => ncEvitado(x) > 0))" title="Ver as não conformidades em que o prejuízo foi evitado"><span>Prejuízo evitado</span><b class="nc-gv-down">${fmtBRL(cuEv)}</b><small>${pct(cuEv, cuPot)}% do potencial · ${cuEvL.length} NC(s)${cuNi.length ? ` · ${cuNi.length} sem informar` : ''}</small></div>
+      <div class="nc-cu-mini"><span>${cuRefTxt}</span><b>${fmtBRL(cuPotM[cuRef-1])}</b><small>potencial · <b style="font-size:12px;color:var(--bad)">${fmtBRL(cuRealM[cuRef-1])}</b> real</small></div>
+    </div>
+    ${cuAno.length ? '<div class="chartbox" style="height:320px"><canvas id="chNC8"></canvas></div>' : `<div class="empty">Nenhuma não conformidade com custo lançado em ${ano}. Informe o custo ao lançar ou editar uma não conformidade.</div>`}
+  </div>`;
+  $('content').innerHTML = ncAvisoGv() + ncAvisoCu() + (db.ncCuOk ? ncAviso25() : '') + `
   <div class="filters">
     <div class="f"><label>Mês</label><select onchange="st.ncd.mes=this.value;pgNCDash()"><option value="">Todos</option>${MESES.map((m,i)=>`<option value="${pad(i+1)}" ${f.mes===pad(i+1)?'selected':''}>${m}</option>`).join('')}</select></div>
     <div class="f"><label>Ano</label><select onchange="st.ncd.ano=Number(this.value);pgNCDash()">${anos.map(y=>`<option ${Number(ano)===y?'selected':''}>${y}</option>`).join('')}</select></div>
     <div class="f"><label>Colaborador</label><select onchange="st.ncd.colab=this.value;pgNCDash()"><option value="">Todos</option>${ncPessoasOpts(f.colab)}</select></div>
-    <div class="f grow small muted" style="padding-bottom:9px">Não conformidades de vendas lançadas em ${perTxt}. Lead time = da data da não conformidade até a conclusão do plano de ação.</div>
+    <div class="f grow small muted" style="padding-bottom:9px">Não conformidades lançadas em ${perTxt}. Lead time = da data da não conformidade até a conclusão do plano de ação.</div>
     <button class="btn sec" onclick="ir('nc')">⚠️ Lançamentos</button>
     <button class="btn sec" onclick="pdfNCDash()">📄 Relatório PDF</button>
     <button class="btn" onclick="ncAbrir()">+ Lançar não conformidade</button>
@@ -5595,6 +5829,7 @@ function pgNCDash(){
     <div class="nc-hero-k click" onclick="ncLista('Concluídas', st.ncdL.filter(x => ncStatus(x)==='Concluída'))"><span>Concluídas</span><b style="color:var(--ok)">${cnt('Concluída')}</b><small>${pct(cnt('Concluída'), l.length)}% resolvidas</small></div>
     <div class="nc-hero-k"><span>Lead time médio</span><b>${conc.length ? fmtDec(ltm) : '—'}<em> d</em></b><small>${conc.length} concluída(s)</small></div>
   </div>
+  ${cuCard}
   ${gvCard}
   <div class="card nc-par">
     <h3 style="flex-wrap:wrap;gap:8px">📊 Pareto por ${modo === 'sg' ? 'subgrupo' : 'tipo'} de não conformidade · ${esc(perTxt)}
@@ -5608,7 +5843,7 @@ function pgNCDash(){
     : '<div class="empty">Nenhuma não conformidade no período.</div>'}
   </div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="card"><h3>Não conformidades por mês · ${ano}<span class="small muted" style="font-weight:400;margin-left:auto">clique no mês para filtrar</span></h3><div class="chartbox"><canvas id="chNC1"></canvas></div></div>
+    <div class="card"><h3 style="flex-wrap:wrap;gap:6px">Não conformidades por mês · ${ano}<span class="small muted" style="font-weight:400;margin-left:auto">clique em <b>Em aberto</b> para ver quais faltam · nas outras barras, filtra o mês</span></h3><div class="chartbox"><canvas id="chNC1"></canvas></div></div>
     <div class="card"><h3>Por colaborador · ${esc(perTxt)}<span class="small muted" style="font-weight:400;margin-left:auto">clique na barra</span></h3>${cbs.length ? `<div class="chartbox" style="height:${Math.max(260, cbs.length*34+70)}px"><canvas id="chNC3"></canvas></div>` : '<div class="empty">Nenhuma não conformidade no período.</div>'}</div>
   </div>
   <div class="grid g2" style="margin-top:14px">
@@ -5632,12 +5867,41 @@ function pgNCDash(){
   /* 1. por mês */
   const mesN = i => baseC.filter(x => x.data.slice(0,7) === ano + '-' + pad(i+1));
   const concM = i => baseC.filter(x => (ncFim(x)||'').slice(0,7) === ano + '-' + pad(i+1));
+  /* Em aberto (diferença) = lançadas no mês que ainda não foram concluídas */
+  const abM = i => mesN(i).filter(x => !ncFim(x)), lanV = MESES.map((_,i) => mesN(i).length), conV = MESES.map((_,i) => concM(i).length), abV = MESES.map((_,i) => abM(i).length);
+  const ncAbLista = i => { const l2 = abM(i); if(l2.length) ncLista(`⏳ Em aberto · lançadas em ${MESES[i]}/${ano} e ainda não concluídas`, l2); else toast(`Todas as não conformidades lançadas em ${MESES[i]}/${ano} já foram concluídas. 👏`, 'ok'); };
+  const b1 = { borderRadius:5, borderSkipped:false, maxBarThickness:20, categoryPercentage:.82, barPercentage:.94 };
   st.charts.push(new Chart($('chNC1'), { type:'bar', data:{ labels: MESES.map(m => m.slice(0,3)), datasets:[
-      { label:'Lançadas', data: MESES.map((_,i) => mesN(i).length), backgroundColor:paGrad('#FDBA74','#EA580C'), borderRadius:6, borderSkipped:false, maxBarThickness:22, categoryPercentage:.7, barPercentage:.9 },
-      { label:'Concluídas', data: MESES.map((_,i) => concM(i).length), backgroundColor:paGrad('#4ADE80','#15803D'), borderRadius:6, borderSkipped:false, maxBarThickness:22, categoryPercentage:.7, barPercentage:.9 } ] },
-    options:{ maintainAspectRatio:false, layout:{ padding:{ top:22 } }, plugins:{ rotulos:{ on:false }, rotDash:{ on:true }, legend:leg, tooltip:tip },
+      { label:'Lançadas', data: lanV, backgroundColor:paGrad('#FDBA74','#EA580C'), ...b1 },
+      { label:'Concluídas', data: conV, backgroundColor:paGrad('#4ADE80','#15803D'), ...b1 },
+      { label:'Em aberto (diferença)', data: abV, backgroundColor:paGrad('#FCA5A5','#B91C1C'), hoverBackgroundColor:'#7F1D1D', ...b1 } ] },
+    options:{ maintainAspectRatio:false, layout:{ padding:{ top:22 } }, plugins:{ rotulos:{ on:false }, rotDash:{ on:true, fonte:10 }, legend:leg,
+        tooltip:{ ...tip, mode:'index', intersect:false, callbacks:{ title: it => MESES[it[0].dataIndex] + '/' + ano,
+          label: it => it.datasetIndex === 0 ? ` Lançadas no mês: ${it.raw}` : it.datasetIndex === 1 ? ` Concluídas no mês: ${it.raw}` : ` Em aberto (lançadas no mês e não concluídas): ${it.raw}`,
+          footer: it => { const i = it[0].dataIndex, d = lanV[i] - conV[i]; return `Diferença lançadas − concluídas: ${d > 0 ? d : d < 0 ? d + ' (concluiu mais do que lançou)' : 0}` + (abV[i] ? '\nClique em "Em aberto" para ver quais faltam' : ''); } } } },
       scales:{ x:{ grid:{ display:false }, ticks:{ font:{ weight:'600' } } }, y:{ beginAtZero:true, grace:'12%', border:{ display:false }, grid:{ color:grade }, ticks:{ precision:0 } } },
-      onHover:hov, onClick:(e, el) => { if(el.length){ const m = pad(el[0].index+1); st.ncd.mes = st.ncd.mes === m ? '' : m; pgNCDash(); } } }, plugins:[rotDash] }));
+      onHover:hov, onClick:(e, el, ch) => { const a = ch.getElementsAtEventForMode(e, 'nearest', { intersect:true }, false); const r = a.length ? a : pick(e, ch); if(!r.length) return;
+        const i = r[0].index; if(a.length && a[0].datasetIndex === 2) return ncAbLista(i);
+        const m = pad(i+1); st.ncd.mes = st.ncd.mes === m ? '' : m; pgNCDash(); } }, plugins:[rotDash] }));
+  /* 8. Valor das não conformidades por mês (potencial x real) */
+  if(cuOn && $('chNC8')){
+    const mSel = f.mes ? Number(f.mes) - 1 : -1, gPot = paGrad('#FCD34D','#B45309'), gReal = paGrad('#F87171','#B91C1C');
+    const dim = (g, a) => c => mSel >= 0 && c.dataIndex !== mSel ? a : g(c);
+    const dsPot = { label:'Prejuízo potencial (poderia acontecer)', k:'pot', data:cuPotM, backgroundColor: dim(gPot, 'rgba(217,119,6,.22)'), hoverBackgroundColor:'#92400E', borderRadius:6, borderSkipped:false, maxBarThickness:46, categoryPercentage:.74, barPercentage:.92 };
+    const dsReal = { label:'Prejuízo real (aconteceu)', k:'real', data:cuRealM, backgroundColor: dim(gReal, 'rgba(220,38,38,.22)'), hoverBackgroundColor:'#7F1D1D', borderRadius:6, borderSkipped:false, maxBarThickness:46, categoryPercentage:.74, barPercentage:.92 };
+    const ds = cuMd === 'pot' ? [dsPot] : cuMd === 'real' ? [dsReal] : [dsPot, dsReal];
+    st.charts.push(new Chart($('chNC8'), { type:'bar', data:{ labels: MESES.map(m => m.slice(0,3)), datasets:ds },
+      options:{ maintainAspectRatio:false, layout:{ padding:{ top:24 } }, interaction:{ mode:'index', intersect:false },
+        plugins:{ legend: ds.length > 1 ? leg : { display:false }, rotulos:{ on:false }, rotDash:{ on:true, fmt: v => fmtBRLc(v).replace('R$ ', ''), fonte:10.5 },
+          tooltip:{ ...tip, callbacks:{ title: it => MESES[it[0].dataIndex] + '/' + ano,
+            label: it => { const i = it.dataIndex, k = it.dataset.k, n = k === 'real' ? cuMes(i).filter(ncReal).length : cuMes(i).length; return ` ${k === 'real' ? 'Real' : 'Potencial'}: ${fmtBRL(it.raw)} · ${n} NC(s)`; },
+            footer: it => { const i = it[0].dataIndex; return cuPotM[i] ? `Real = ${pct(cuRealM[i], cuPotM[i])}% do potencial · evitado ${fmtBRL(soma(cuMes(i), ncEvitado))}\nClique para ver os lançamentos` : ''; } } } },
+        scales:{ x:{ grid:{ display:false }, ticks:{ font:{ weight:'700' } } }, y:{ beginAtZero:true, grace:'18%', border:{ display:false }, grid:{ color:grade }, ticks:{ callback: v => fmtBRLc(v), maxTicksLimit:6 } } },
+        onHover:hov, onClick:(e, el, ch) => { const a = ch.getElementsAtEventForMode(e, 'nearest', { intersect:true }, false), r = a.length ? a : pick(e, ch); if(!r.length) return;
+          const i = r[0].index, k = a.length ? ch.data.datasets[a[0].datasetIndex].k : (cuMd === 'real' ? 'real' : 'pot');
+          const m = k === 'real' ? cuMes(i).filter(ncReal) : cuMes(i);
+          if(m.length) ncLista(`💰 ${k === 'real' ? 'Prejuízo real' : 'Prejuízo potencial'} · ${MESES[i]}/${ano}`, m); else toast(`Nenhum ${k === 'real' ? 'prejuízo real' : 'custo lançado'} em ${MESES[i]}/${ano}.`, 'ok'); } }, plugins:[rotDash] }));
+  }
   /* 7. Gravíssimas por mês (Jan–Dez) + linha de tendência + ano anterior */
   if(gvOn && $('chNC7')){
     const gGrad = paGrad('#F87171', '#991B1B'), mSel = f.mes ? Number(f.mes) - 1 : -1;
